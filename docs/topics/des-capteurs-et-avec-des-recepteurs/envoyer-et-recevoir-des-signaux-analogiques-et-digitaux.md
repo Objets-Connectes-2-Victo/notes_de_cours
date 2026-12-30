@@ -49,7 +49,8 @@ Il faut d'ailleurs commencer par préciser dans la fonction `setup()` le sens du
 - INPUT si le Arduino reçoit un signal de la broche.
 
 ```cpp title="Arduino (C++)"
-void setup() {  pinMode(BROCHE_BUZZER, OUTPUT);
+void setup() {  
+  pinMode(BROCHE_BUZZER, OUTPUT);
   ...
 }
 ```

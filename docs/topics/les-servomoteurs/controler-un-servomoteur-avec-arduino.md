@@ -126,11 +126,42 @@ delay(15);   // donne le temps au servo de se rendre à la position demandée
 Voici un exemple simple qui déplace l'arbre du moteur à différentes positions.
 
 ```cpp title="Arduino (C++)"
-/** * Objets Connectés 2
+/**
+ * Objets Connectés 2
  * Déplace l'arbre d'un servomoteur aux trois coins cardinaux disponibles, dans le sens anti-horaire puis horaire.
  * Auteurs : Christiane Lagacé et Sébastien Trottier
  * Date : Hiver 2026
- */#include <Servo.h>Servo mon_servo;const int BROCHE_SERVO = 9; // le servo recevra le signal de la broche 9void setup() {  mon_servo.attach(BROCHE_SERVO);  Serial.begin(9600);  // Attendre que le lien série soit prêt  // ATTENTION - l'onglet Serial Monitor dans Arduino IDE doit être lancé  while (!Serial);  Serial.println("Lancement du programme");}void loop() {  int positions[] = {90, 180, 90, 0};  int longueur = sizeof(positions) / sizeof(int); // nombre d'éléments dans le tableau  for (int i = 0; i < longueur; i ++) {    mon_servo.write(positions[i]);  // fait tourner le servo    Serial.println(positions[i]); // affiche la position    delay(1000); // attend une seconde  }  Serial.println("Boucle terminée.");  delay(1000); // pause avant de poursuivre pour qu'on voit bien que la boucle est terminée}
+ */
+
+#include <Servo.h>
+
+Servo mon_servo;
+const int BROCHE_SERVO = 9; // le servo recevra le signal de la broche 9
+
+void setup() {
+  mon_servo.attach(BROCHE_SERVO);
+  Serial.begin(9600);
+
+  // Attendre que le lien série soit prêt
+  // ATTENTION - l'onglet Serial Monitor dans Arduino IDE doit être lancé
+  while (!Serial);
+
+  Serial.println("Lancement du programme");
+}
+
+void loop() {
+  int positions[] = {90, 180, 90, 0};
+  int longueur = sizeof(positions) / sizeof(int); // nombre d'éléments dans le tableau
+
+  for (int i = 0; i < longueur; i++) {
+    mon_servo.write(positions[i]); // fait tourner le servo
+    Serial.println(positions[i]); // affiche la position
+    delay(1000); // attend une seconde
+  }
+
+  Serial.println("Boucle terminée.");
+  delay(1000); // pause avant de poursuivre pour qu'on voit bien que la boucle est terminée
+}
 ```
 
 Branchez le Arduino à l'ordinateur à l'aide du câble USB puis téléversez-y le programme.

@@ -34,7 +34,8 @@ La fonction [serializeJson()](https://arduinojson.org/v6/api/json/serializejson/
 
 ```cpp title="Arduino (C++)"
 int valeur = analogRead(broche_potentiometre);
-valeur = map(valeur, pot_min, pot_max, 0, 180);String donnees_format_json;
+valeur = map(valeur, pot_min, pot_max, 0, 180);
+String donnees_format_json;
 JsonDocument doc;
 doc["cle"] = valeur;
 serializeJson(doc, donnees_format_json);
@@ -46,9 +47,12 @@ Lorsque le programme Arduino a en main du JSON et qu'il doit en extraire les val
 
 ```cpp title="Arduino (C++)"
 JsonDocument doc_reponse;
-DeserializationError erreur = deserializeJson(doc_reponse, reponse);if (erreur) {
+DeserializationError erreur = deserializeJson(doc_reponse, reponse);
+if (erreur) {
   Serial.print("Erreur de désérialisation : ");
   Serial.println(erreur.f_str());
   return;
-}int score = doc_reponse["score"];
+}
+
+int score = doc_reponse["score"];
 ```

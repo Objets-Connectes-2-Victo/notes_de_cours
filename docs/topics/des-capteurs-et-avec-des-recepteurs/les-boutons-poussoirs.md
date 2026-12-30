@@ -100,28 +100,40 @@ Si vous souhaitez utiliser la résistance interne du Arduino ou encore une rési
 
 ```cpp title="Arduino (C++)"
 /**
-* Test d'un bouton qui utilise la résistance tirée vers le haut
-* Auteur : Christiane Lagacé
-* Inspiré de https://roboticsbackend.com/arduino-push-button-tutorial/
-* Date : 26 janvier 2023 
-*/int broche_bouton = 10;void setup()
-{
+ * Test d'un bouton qui utilise la résistance tirée vers le haut
+ * Auteur : Christiane Lagacé
+ * Inspiré de https://roboticsbackend.com/arduino-push-button-tutorial/
+ * Date : 26 janvier 2023
+ */
+int broche_bouton = 10;
+
+void setup() {
   Serial.begin(9600);
-  while (!Serial);  // fait clignoter la DEL interne du Nano 3x pour montrer que le programme démarre 
-  pinMode(LED_BUILTIN, OUTPUT);  for (int i = 0; i < 3; i ++) { 
+  while (!Serial);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  // fait clignoter la DEL interne du Nano 3x pour montrer que le programme démarre
+  for (int i = 0; i < 3; i++) {
     digitalWrite(LED_BUILTIN, HIGH);
-    delay(500); 
+    delay(500);
     digitalWrite(LED_BUILTIN, LOW);
     delay(500);
-  }  pinMode(broche_bouton, INPUT); // si on utilisait une résistance interne, remplacer INPUT par INPUT_PULLUP
-}void loop()
-{
-  byte etatBouton = digitalRead(broche_bouton);  if (etatBouton == LOW) { // si on utilisait une résistance tirée vers le bas, remplacer LOW par HIGH
-    Serial.println("Pressé"); 
+  }
+
+  pinMode(broche_bouton, INPUT); // si on utilisait une résistance interne, remplacer INPUT par INPUT_PULLUP
+}
+
+void loop() {
+  byte etatBouton = digitalRead(broche_bouton);
+  if (etatBouton == LOW) { // si on utilisait une résistance tirée vers le bas, remplacer LOW par HIGH
+    Serial.println("Pressé");
   }
   else {
     Serial.println("Relâché");
-  }  delay(100);
+  }
+
+  delay(100);
 }
 ```
 

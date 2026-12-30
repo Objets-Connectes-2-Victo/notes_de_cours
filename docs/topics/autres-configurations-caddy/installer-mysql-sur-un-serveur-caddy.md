@@ -74,27 +74,32 @@ Créez un fichier nommé `test-bd.php` dans le dossier racine du site, spécifi�
 
 Entrez-y ce code.
 
-**Fichier test-bd.php**
-
 ```php title="Fichier test-bd.php"
 <?php
 // branchement à la BD (PHP 8.x)
 try {
-@$mysqli = new mysqli("127.0.0.1", "monusager", "motdepasseenclair", "mabd");
+    @$mysqli = new mysqli("127.0.0.1", "monusager", "motdepasseenclair", "mabd");
 } catch (Exception $e) {
-die('&Eacute;chec lors de la connexion &agrave; la base de donn&eacute;es.');
-}// requête$requete = "SELECT date, url, ip, commentaire FROM jaime ORDER BY date DESC";
-$resultat = $mysqli->query($requete); // exécute la requêteif ($resultat) { // si la requête a fonctionné
-if ($mysqli->affected_rows > 0) { // si la requête a retourné au moins un enregistrement
-echo "<table><tr><th>date</th><th>URL</th><th>IP</th><th>Commentaire</th></tr>";while ($enreg = $resultat->fetch_row()) { // extrait chaque ligne une à une
-echo "<tr><td>$enreg[0]</td><td>$enreg[1]</td><td>$enreg[2]</td><td>$enreg[3]</td></tr>";
-}echo "</table>";
+    die('&Eacute;chec lors de la connexion &agrave; la base de donn&eacute;es.');
 }
-else {
-echo "<p class='message-avertissement'>Il n'y a aucune mention J'aime pour l'instant.</p>";
-}$resultat->free(); // libère immédiatement la mémoire qui était allouée}
-else {
-echo "<p class='message-erreur'>Nous sommes désolés, les clients ne peuvent pas être affichés.</p>";
+
+// requête
+$requete = "SELECT date, url, ip, commentaire FROM jaime ORDER BY date DESC";
+$resultat = $mysqli->query($requete); // exécute la requête
+if ($resultat) { // si la requête a fonctionné
+    if ($mysqli->affected_rows > 0) { // si la requête a retourné au moins un enregistrement
+        echo "<table><tr><th>date</th><th>URL</th><th>IP</th><th>Commentaire</th></tr>";
+        while ($enreg = $resultat->fetch_row()) { // extrait chaque ligne une à une
+            echo "<tr><td>$enreg[0]</td><td>$enreg[1]</td><td>$enreg[2]</td><td>$enreg[3]</td></tr>";
+        }
+        echo "</table>";
+    } else {
+        echo "<p class='message-avertissement'>Il n'y a aucune mention J'aime pour l'instant.</p>";
+    }
+
+    $resultat->free(); // libère immédiatement la mémoire qui était allouée
+} else {
+    echo "<p class='message-erreur'>Nous sommes désolés, les clients ne peuvent pas être affichés.</p>";
 }
 ```
 

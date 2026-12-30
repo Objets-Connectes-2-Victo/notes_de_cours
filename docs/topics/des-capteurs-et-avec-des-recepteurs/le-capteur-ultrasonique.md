@@ -36,31 +36,57 @@ Les commentaires dans le code devraient être suffisants pour vous guider.
  * Test du capteur ultrasonique
  * Auteur : Christiane Lagacé
  * Inspiré de https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/
- * Date : 25 janvier 2023 
- */int broche_trig = 7;
-int broche_echo = 6;long duree;
-int distance;void setup() {
+ * Date : 25 janvier 2023
+ */
+
+int broche_trig = 7;
+int broche_echo = 6;
+long duree;
+int distance;
+
+void setup() {
   // pour pouvoir écrire sur le moniteur série
   Serial.begin(9600);
-  while (!Serial);  // fait clignoter la DEL interne du Nano 3x pour montrer que le programme démarre 
-  pinMode(LED_BUILTIN, OUTPUT);  for (int i = 0; i < 3; i ++) { 
+  while (!Serial);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  // fait clignoter la DEL interne du Nano 3x pour montrer que le programme démarre
+  for (int i = 0; i < 3; i++) {
     digitalWrite(LED_BUILTIN, HIGH);
-    delay(500); 
+    delay(500);
     digitalWrite(LED_BUILTIN, LOW);
     delay(500);
-  }  // sens des broches
+  }
+
+  // sens des broches
   pinMode(broche_trig, OUTPUT);
   pinMode(broche_echo, INPUT);
-}void loop() {
+}
+
+void loop() {
   // Pour assurer qu'il n'y a pas de signal au départ
   digitalWrite(broche_trig, LOW);
-  delayMicroseconds(2);  // Envoie un signal
+  delayMicroseconds(2);
+
+  // Envoie un signal
   digitalWrite(broche_trig, HIGH);
   delayMicroseconds(10);
-  digitalWrite(broche_trig, LOW);  // lit la réponse du capteur
-  duree = pulseIn(broche_echo, HIGH); // durée en microsecondes. pulseIn() attend que le signal passe de LOW à HIGH puis mesure le temps requis pour qu'il revienne à LOW  if(!duree) {    Serial.println("Problème de branchement / alimentation");  } else {    // calcule la distance en cm
+  digitalWrite(broche_trig, LOW);
+
+  // lit la réponse du capteur
+  duree = pulseIn(broche_echo, HIGH);
+  // durée en microsecondes. pulseIn() attend que le signal passe de LOW à HIGH puis mesure le temps requis pour qu'il revienne à LOW
+  if (!duree) {
+    Serial.println("Problème de branchement / alimentation");
+  } else {
+    // calcule la distance en cm
     distance = duree * 0.034 / 2;   // distance en cm = duree en μs * vitesse du son en cm/μs / 2 -> il faut diviser par 2 car la durée comporte l'aller et le retour de l'onde
     Serial.print(distance);
-    Serial.println(" cm");  }   // On doit prévoir un délai minimal avant de tenter une autre mesure  delay(1000);
+    Serial.println(" cm");
+  }
+
+  // On doit prévoir un délai minimal avant de tenter une autre mesure
+  delay(1000);
 }
 ```
