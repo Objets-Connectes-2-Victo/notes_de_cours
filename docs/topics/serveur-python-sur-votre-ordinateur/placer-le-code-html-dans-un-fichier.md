@@ -10,9 +10,7 @@ C'est pourquoi il est intéressant de placer dans un fichier le code HTML qu'ell
 
 Soit le code HTML suivant :
 
-**HTML**
-
-```
+```html title="HTML"
 <!DOCTYPE html>
 <html lang="fr-CA">
 <head>

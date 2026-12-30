@@ -7503,13 +7503,12 @@
 <p>Pour installer http.server, suivez ces étapes :</p>
 <ul>
 <li>Vérifiez si Python 3.X est installé sur votre système en entrant la commande :
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>--version
+</span></code></pre></div></li>
+<li>S'il n'est pas installé, téléchargez-le à partir d'ici : <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> puis suivez les instructions d'installation.</li>
+<li>Copiez ce code dans un fichier texte dont l'extension est .py. Il s'agit du code de base que vous serez appelés à modifier puis à compléter au fil de vos apprentissages.
+  <strong>Python</strong></li>
 </ul>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>--version
-</span></code></pre></div>
-- S'il n'est pas installé, téléchargez-le à partir d'ici : <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> puis suivez les instructions d'installation.
-- Copiez ce code dans un fichier texte dont l'extension est .py. Il s'agit du code de base que vous serez appelés à modifier puis à compléter au fil de vos apprentissages.
-  <strong>Python</strong></p>
 <p><div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseHTTPRequestHandler</span><span class="p">,</span> <span class="n">HTTPServer</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -7535,14 +7534,12 @@
 </span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="n">mon_serveur</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
 </span></code></pre></div>
 - Pour démarrer le serveur, il suffit se placer dans le dossier qui contient le script Python puis de lancer le script.
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>dossier/sousdossier
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>dossier/sousdossier
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python3<span class="w"> </span>mon_serveur.py
 </span></code></pre></div>
 - Pour effectuer une requête GET sur le serveur, ouvrez un navigateur puis rendez-vous à l'adresse IP du serveur suivie de son port. Par exemple, si le serveur est installé sur votre ordinateur et qu'il utilise le port 8080, rendez-vous à l'adresse <code>http://127.0.0.1:8080</code> La valeur affichée par la méthode do_GET() apparaîtra à l'écran. Si un problème survient, vous le verrez dans la fenêtre Terminal.
 - Le serveur peut également être testé avec la commande <a href="https://curl.se/docs/manpage.html">curl</a> ( <em>Client URL</em> ). Le résultat sera simplement affiché dans le terminal.
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span><span class="m">127</span>.0.0.1:8080
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span><span class="m">127</span>.0.0.1:8080
 </span></code></pre></div>
   <strong>Résultat à l’écran</strong></p>
 <p><div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>monnom@MacBook-Pro-de-MonNom ~ %curl 127.0.0.1:8080

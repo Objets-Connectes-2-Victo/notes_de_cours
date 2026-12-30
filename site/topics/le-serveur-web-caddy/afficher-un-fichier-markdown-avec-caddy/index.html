@@ -7618,8 +7618,7 @@
 </span></code></pre></div>
 <h2 id="approche-simple">Approche simple<a class="headerlink" href="#approche-simple" title="Permanent link">&para;</a></h2>
 <p>L'approche la plus simple consiste à créer un fichier HTML qui contiendra un template (code entre doubles accolades) qui inclut le fichier Markdown.</p>
-<p><strong>HTML</strong></p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>HTML<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<div class="language-html highlight"><span class="filename">HTML</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Mon site sous Caddy - page avec Markdown<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
@@ -7647,8 +7646,7 @@
 </span></code></pre></div>
 - Le fichier <code>markdown.html</code> , situé à la racine du site, lira le nom du fichier markdown dans l'URL et il le chargera. Caddy pourra alors interpréter le code Markdown ainsi chargé.</p>
 <p>Voici le code du fichier <code>markdown.html</code>. Remarquez que les expressions entre double-accolades sont écrites en langage Go.</p>
-<p><strong>HTML</strong></p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>HTML{{/* Fichier markdown.html : permet de servir directement un fichier Markdown avec Caddy */}}
+<div class="language-html highlight"><span class="filename">HTML</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{{/* Fichier markdown.html : permet de servir directement un fichier Markdown avec Caddy */}}
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>{{/* Ajouter cette directive dans Caddyfile : rewrite /md/* /markdown.html */}}
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>{{/* Pour servir le fichier monfichier.md, entrer l'URL mondomaine.loc/md/monfichier (notez : aucune extension)
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>{{/* Placer le fichier .md dans le sous-dossier md */}}{{/* Code emprunté (langage Go) : https://github.com/caddyserver/website/blob/master/src/docs/index.html */}}

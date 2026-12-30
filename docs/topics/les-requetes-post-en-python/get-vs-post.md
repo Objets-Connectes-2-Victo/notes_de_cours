@@ -24,15 +24,12 @@ Pour réaliser une requête GET, vous avez plusieurs techniques :
 
 - Entrer un URL dans un navigateur.
 - Dans du code HTML, utiliser une balise `<a href>` .
-  **HTML**
   
-  ```
+  ```html title="HTML"
   <a href="http://192.168.1.145:8080">Cliquez ici</a>
   ```
 - Dans une fenêtre Terminal, utiliser la commande `curl` suivie de l'adresse IP ou de l'URL désiré.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   curl 192.168.1.145:8080
   ```
 - Dans un programme Python (autre que celui du serveur), utiliser la méthode `[requests.get()](https://realpython.com/python-requests/#the-get-request)` .
@@ -65,9 +62,7 @@ Pour effectuer une requête POST, vous pouvez :
 
 - Cliquer sur le bouton de soumission d'un formulaire de type POST.
 - Dans une fenêtre Terminal, utiliser la commande `curl` suivie de l'option `-X POST` et autres options pour fournir des données avec la requête.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   curl -X POST -H "Content-Type: application/json" -d '{"nom": "Annie"}' http://192.168.1.145:8080/amis/ajout
   ```
 - Dans un programme Python, utiliser la méthode `[requests.post()](https://realpython.com/python-requests/#the-get-request)` avec le paramètre `data` pour fournir des données.

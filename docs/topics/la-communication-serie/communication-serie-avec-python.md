@@ -12,10 +12,8 @@ Le Pi aura besoin de la bibliothèque Python [pyserial](https://pyserial.readthe
 
 Pour l'installer :
 
-**Terminal**
-
-```
-Terminalsudo apt install python3-pippython3 -m venv serial-env
+```shell title="Terminal"
+sudo apt install python3-pippython3 -m venv serial-env
 . serial-env/bin/activate
 pip install pyserial
 ```
@@ -86,18 +84,14 @@ print(f'Port série : {serie.name}')try:
 
 Lancez le fichier à l'aide de la commande python3.
 
-**Terminal**
-
-```
-Terminalpython3 mon_programme.py
+```shell title="Terminal"
+python3 mon_programme.py
 ```
 
 Vous verrez à l'écran les informations envoyées par Arduino Nano. Il s'agit de chaînes d'octets (présence d'un b avant les apostrophes) et présentées à raison d'une information par ligne (se terminent par \\r\\n).
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ python3 mon_programme.py 
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ python3 mon_programme.py 
 b'1023\\r\\n'
 b'1023\\r\\n'
 b'271\\r\\n'

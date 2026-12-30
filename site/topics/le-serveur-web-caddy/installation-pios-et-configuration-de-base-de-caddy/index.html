@@ -7972,49 +7972,41 @@
 </ul>
 <h3 id="arret-du-raspberry-pi">Arrêt du Raspberry Pi<a class="headerlink" href="#arret-du-raspberry-pi" title="Permanent link">&para;</a></h3>
 <p>Pour arrêter proprement votre Pi qui exécute PiOS Lite:</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Terminalsudo shutdown now
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>shutdown<span class="w"> </span>now
 </span></code></pre></div>
 <h3 id="installation-de-caddy-en-tant-que-service">Installation de Caddy en tant que service<a class="headerlink" href="#installation-de-caddy-en-tant-que-service" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Lancez ces commandes sur le Pi <a href="https://caddyserver.com/docs/install#debian-ubuntu-raspbian"><sup>1</sup></a> :
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>debian-keyring<span class="w"> </span>debian-archive-keyring<span class="w"> </span>apt-transport-https
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-1sLf<span class="w"> </span><span class="s1">'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>-o<span class="w"> </span>/usr/share/keyrings/caddy-stable-archive-keyring.gpg
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>curl<span class="w"> </span>-1sLf<span class="w"> </span><span class="s1">'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/caddy-stable.list
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>caddy
+</span></code></pre></div></li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Terminalsudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo apt update
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo apt install caddy
-</span></code></pre></div>
 <h2 id="lancement-du-serveur">Lancement du serveur<a class="headerlink" href="#lancement-du-serveur" title="Permanent link">&para;</a></h2>
 <p>Vous pouvez désormais lancer Caddy.</p>
 <h3 id="linux-pios">Linux / PiOS<a class="headerlink" href="#linux-pios" title="Permanent link">&para;</a></h3>
 <p>Sur un système Linux, Caddy est lancé en tant que service. Le service devrait normalement être lancé automatiquement au démarrage.</p>
 <p>Commande pour vérifier si le service est lancé:</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Terminalsudo service caddy status
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>caddy<span class="w"> </span>status
 </span></code></pre></div>
 <p>Pour le lancer manuellement:</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Terminalsudo service caddy start
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>caddy<span class="w"> </span>start
 </span></code></pre></div>
 <p>Pour arrêter le service:</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Terminalsudo service caddy stop
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>caddy<span class="w"> </span>stop
 </span></code></pre></div>
 <p>Pour le redémarrer (arrêt + démarrage), par ex. suite à un changement de configuration:</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Terminalsudo service caddy restart
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>caddy<span class="w"> </span>restart
 </span></code></pre></div>
 <h2 id="_1"><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p><strong>Toujours lancer caddy en tant que service sur Linux!</strong></p>
 <h2 id="verifier-la-version-installee">Vérifier la version installée<a class="headerlink" href="#verifier-la-version-installee" title="Permanent link">&para;</a></h2>
 <p>Après une installation, il est d'usage de vérifier la version installée.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Terminalcaddy version
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>caddy<span class="w"> </span>version
 </span></code></pre></div>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Résultat à l'écran~ %caddy version
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>~<span class="w"> </span>%caddy<span class="w"> </span>version
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>v2.10.2
 </span></code></pre></div>
 <h2 id="tester-linstallation">Tester l'installation<a class="headerlink" href="#tester-linstallation" title="Permanent link">&para;</a></h2>
@@ -8069,39 +8061,33 @@
 <p>On peut vérifier quels ports TCP sont utilisés par caddy à l'aide de la commande* netstat -plnt*</p>
 <h3 id="tests-initiaux">Tests initiaux<a class="headerlink" href="#tests-initiaux" title="Permanent link">&para;</a></h3>
 <p>Le serveur peut être testé avec la commande <a href="https://curl.se/docs/manpage.html">curl</a> (<em>Client URL</em>). Le résultat sera simplement affiché dans le terminal.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Terminalcurl localhost
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>localhost
 </span></code></pre></div>
 <p>Si vous n'obtenez aucune réponse, ajoutez l'option <code>-L</code>. Ceci assure que curl pourra suivre une redirection. Ceci est nécessaire si Caddy effectue une redirection permanente vers https, ce qui pourrait être le cas selon vos configurations dans Caddyfile.</p>
 <p>Notez que si vous utilisez curl pour tester Caddy alors qu'il roule en tant que service, il faudra ajouter l'option <code>-k</code> pour permettre une utilisation non sécurisée. Sans cette option, vous obtiendrez le message « curl failed to verify the legitimacy of the server and therefore could not establish a secure connection to it. ».</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Terminalcurl -kL localhost
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>curl<span class="w"> </span>-kL<span class="w"> </span>localhost
 </span></code></pre></div>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Résultat à l'écranpi@raspberrypi:~ $ curl -kL localhost
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>&lt;html de la page d'accueil&gt;
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>curl<span class="w"> </span>-kL<span class="w"> </span>localhost
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>&lt;html<span class="w"> </span>de<span class="w"> </span>la<span class="w"> </span>page<span class="w"> </span>d<span class="err">'</span>accueil&gt;
 </span></code></pre></div>
 <p>Cet exemple est plutôt simpliste mais vous apprendrez sous peu à servir des pages Web statiques à partir de fichiers HTML et CSS et dynamiques à partir de lignes de code.</p>
 <h3 id="regler-lerreur-address-already-in-use">Régler l'erreur « address already in use »<a class="headerlink" href="#regler-lerreur-address-already-in-use" title="Permanent link">&para;</a></h3>
 <p>Vous pourriez obtenir ce message lorsque vous tenterez de relancer Caddy: « Error: loading initial config: loading new config: http app module: start: starting HTTP/3 QUIC listener: listen udp :443: bind: address already in use ».</p>
 <p>Si vous rencontrez ce problème, vous devez tuer le processus qui est resté ouvert.</p>
 <p>Pour retrouver le processus qui utilise le port 443 :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Terminalsudo lsof -i:443
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>lsof<span class="w"> </span>-i:443
 </span></code></pre></div>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Résultat à l'écran ~ %sudo lsof -i:443
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>~<span class="w"> </span>%sudo<span class="w"> </span>lsof<span class="w"> </span>-i:443
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>Password:
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>COMMAND   PID     USER    FD   TYPE              DEVICE   SIZE/OFF   NODE   NAME
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>COMMAND<span class="w">   </span>PID<span class="w">     </span>USER<span class="w">    </span>FD<span class="w">   </span>TYPE<span class="w">              </span>DEVICE<span class="w">   </span>SIZE/OFF<span class="w">   </span>NODE<span class="w">   </span>NAME
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>...
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>caddy     95023   monnom  11u  IPv6   0x12ea1e330ec18cb1       0t0   TCP    *:https (LISTEN)
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>caddy     95023   monnom  12u  IPv6   0x12ea1e330eeb7d81       0t0   UDP    *:https
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>caddy     95023   monnom  15u  IPv6   0x12ea1e330ec22db1       0t0   TCP    localhost:https-&gt;localhost:56984 (ESTABLISHED)
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>caddy<span class="w">     </span><span class="m">95023</span><span class="w">   </span>monnom<span class="w">  </span>11u<span class="w">  </span>IPv6<span class="w">   </span>0x12ea1e330ec18cb1<span class="w">       </span>0t0<span class="w">   </span>TCP<span class="w">    </span>*:https<span class="w"> </span><span class="o">(</span>LISTEN<span class="o">)</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>caddy<span class="w">     </span><span class="m">95023</span><span class="w">   </span>monnom<span class="w">  </span>12u<span class="w">  </span>IPv6<span class="w">   </span>0x12ea1e330eeb7d81<span class="w">       </span>0t0<span class="w">   </span>UDP<span class="w">    </span>*:https
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>caddy<span class="w">     </span><span class="m">95023</span><span class="w">   </span>monnom<span class="w">  </span>15u<span class="w">  </span>IPv6<span class="w">   </span>0x12ea1e330ec22db1<span class="w">       </span>0t0<span class="w">   </span>TCP<span class="w">    </span>localhost:https-&gt;localhost:56984<span class="w"> </span><span class="o">(</span>ESTABLISHED<span class="o">)</span>
 </span></code></pre></div>
 <p>On voit ici que le processus 95023 lancé à l'aide de la commande caddy utilise le port 443.</p>
 <p>Pour tuer ce processus :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Terminalkill -9 95023
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="m">95023</span>
 </span></code></pre></div>
 <h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
 <ol>

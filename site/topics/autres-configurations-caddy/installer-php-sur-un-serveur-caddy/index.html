@@ -7634,136 +7634,118 @@
 <p>Voici la procédure pour permettre à Caddy de servir des fichiers PHP. L'installation est ici faite sur Raspberry Pi OS.</p>
 <ul>
 <li>Pour savoir si PHP est déjà installé, entrez cette commande : Si PHP est installé, vous verrez la version apparaître. Si la version est correcte, vous pouvez passer aux instructions dans la <a href="#caddy">section sur Caddy</a>. Sinon, poursuivez vers la <a href="#version">section sur l'installation d'une autre version de version de PHP</a>. Si PHP n'est pas installé, vous verrez le message « php: command not found ». Poursuivez les étapes pour procéder à l'installation.
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>php<span class="w"> </span>-v
+</span></code></pre></div>
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>php<span class="w"> </span>-v
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PHP<span class="w"> </span><span class="m">8</span>.4.16<span class="w"> </span><span class="o">(</span>cli<span class="o">)</span><span class="w"> </span><span class="o">(</span>built:<span class="w"> </span>Nov<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">14</span>:27:02<span class="o">)</span><span class="w"> </span><span class="o">(</span>NTS<span class="o">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span><span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span>Group
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Zend<span class="w"> </span>Engine<span class="w"> </span>v4.1.13,<span class="w"> </span>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span><span class="w"> </span>Zend<span class="w"> </span>Technologies
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>with<span class="w"> </span>Zend<span class="w"> </span>OPcache<span class="w"> </span>v8.4.16,<span class="w"> </span>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span>,<span class="w"> </span>by<span class="w"> </span>Zend<span class="w"> </span>Technologies
+</span></code></pre></div>
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>php<span class="w"> </span>-v
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>-bash:<span class="w"> </span>php:<span class="w"> </span><span class="nb">command</span><span class="w"> </span>not<span class="w"> </span>found
+</span></code></pre></div></li>
+<li>Comme pour toute installation, commencez par mettre à jour la liste des dépendances.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span></code></pre></div></li>
+<li>Installez les modules PHP dont vous avez besoin : <strong>Attention</strong> : n'installez pas le module dont le nom est <em>php</em> tout court car ceci installera automatiquement Apache, ce qui entrera en conflit avec Caddy.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>php-fpm<span class="w"> </span>php-mysql<span class="w"> </span>php-mbstring
+</span></code></pre></div></li>
+<li>Vérifiez le nom du service PHP installé.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span><span class="p">|</span>grep<span class="w"> </span>php
+</span></code></pre></div>
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span><span class="p">|</span>grep<span class="w"> </span>php
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>php8.4-fpm.service<span class="w">     </span>loaded<span class="w"> </span>active<span class="w"> </span>running<span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span><span class="m">8</span>.4<span class="w"> </span>FastCGI<span class="w"> </span>Process<span class="w"> </span>Manager
+</span></code></pre></div></li>
 </ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Terminalphp -v
-</span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Résultat à l'écranpi@raspberrypi:~ $ php -v
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PHP 8.4.16 (cli) (built: Nov 26 2022 14:27:02) (NTS)
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Copyright (c) The PHP Group
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Zend Engine v4.1.13, Copyright (c) Zend Technologies
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>with Zend OPcache v8.4.16, Copyright (c), by Zend Technologies
-</span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Résultat à l'écranpi@raspberrypi:~ $ php -v
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>-bash: php: command not found
-</span></code></pre></div>
-- Comme pour toute installation, commencez par mettre à jour la liste des dépendances.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Terminalsudo apt update
-</span></code></pre></div>
-- Installez les modules PHP dont vous avez besoin : <strong>Attention</strong> : n'installez pas le module dont le nom est <em>php</em> tout court car ceci installera automatiquement Apache, ce qui entrera en conflit avec Caddy.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Terminalsudo apt install php-fpm php-mysql php-mbstring
-</span></code></pre></div>
-- Vérifiez le nom du service PHP installé.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Terminalsystemctl list-units --type=service |grep php
-</span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Résultat à l'écranpi@raspberrypi:~ $ systemctl list-units --type=service |grep php
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>php8.4-fpm.service     loaded active running The PHP 8.4 FastCGI Process Manager
-</span></code></pre></div>
 <h2 id="version">Installer une autre version de PHP <a href="https://pimylifeup.com/raspberry-pi-latest-php/"><sup>1</sup></a><a class="headerlink" href="#version" title="Permanent link">&para;</a></h2>
 <p>La version de PHP apparaît dans le nom du service obtenu avec de la commande précédente.</p>
 <p>Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques manipulations pour avoir accès à un dépôt de modules supplémentaires avant de procéder à l'installation.</p>
 <ul>
 <li>Installez le module lsb-release. Il vous permettra d'obtenir de l'information sur votre système.
-  <strong>Terminal</strong></li>
-</ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Terminalsudo apt install lsb-release
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>lsb-release
+</span></code></pre></div></li>
+<li>Obtenez une clé GPG. Ceci est nécessaire quand vous désirez télécharger des modules à partir d'un dépôt tiers. La clé assure que les modules téléchargés proviennent du dépôt demandé.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>https://packages.sury.org/php/apt.gpg<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/usr/share/keyrings/suryphp-archive-keyring.gpg<span class="w"> </span>&gt;/dev/null
+</span></code></pre></div></li>
+<li>Créez un fichier qui pointe vers le dépôt <code>https://packages.sury.org/php/</code> . Remarquez que cette commande se sert du module lsb-release ainsi que de la clé GPG installés plus tôt.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"deb [signed-by=/usr/share/keyrings/suryphp-archive-keyring.gpg] https://packages.sury.org/php/ </span><span class="k">$(</span>lsb_release<span class="w"> </span>-cs<span class="k">)</span><span class="s2"> main"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/sury-php.list
+</span></code></pre></div></li>
+<li>Puisque vous avez modifié le dépôt, remettez à jour la liste des dépendance.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span></code></pre></div></li>
+<li>Vous pouvez maintenant installer la version souhaitée. Ici, c'est la version 8.4 qui est installée.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>php8.4-<span class="o">{</span>fpm,mysql,gd,cli,curl,mbstring,zip,xml<span class="o">}</span>
+</span></code></pre></div></li>
+<li>
+<p>Assurez-vous maintenant que le service est bien disponible dans la version souhaitée.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span><span class="p">|</span>grep<span class="w"> </span>php
 </span></code></pre></div>
-- Obtenez une clé GPG. Ceci est nécessaire quand vous désirez télécharger des modules à partir d'un dépôt tiers. La clé assure que les modules téléchargés proviennent du dépôt demandé.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Terminalcurl https://packages.sury.org/php/apt.gpg | sudo tee /usr/share/keyrings/suryphp-archive-keyring.gpg &gt;/dev/null
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span><span class="p">|</span>grep<span class="w"> </span>php
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>php8.4-fpm.service<span class="w">     </span>loaded<span class="w"> </span>active<span class="w"> </span>running<span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span><span class="m">8</span>.4<span class="w"> </span>FastCGI<span class="w"> </span>Process<span class="w"> </span>Manager
+</span></code></pre></div></p>
+</li>
+<li>
+<p>Entrez cette commande pour modifier la version de PHP.Notez que ceci modifie la version de PHP en ligne de commande ( <em>cli</em> : <em>Command Line Interface</em> ). Pour modifier la version de PHP utilisée par Caddy, c'est dans le fichier Caddyfile que la manipulation sera effectuée. Lorsque demandé, entrez le chiffre qui correspond à la version de PHP que vous souhaitez utiliser.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>php
 </span></code></pre></div>
-- Créez un fichier qui pointe vers le dépôt <code>https://packages.sury.org/php/</code> . Remarquez que cette commande se sert du module lsb-release ainsi que de la clé GPG installés plus tôt.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Terminalecho "deb [signed-by=/usr/share/keyrings/suryphp-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/sury-php.list
-</span></code></pre></div>
-- Puisque vous avez modifié le dépôt, remettez à jour la liste des dépendance.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Terminalsudo apt update
-</span></code></pre></div>
-- Vous pouvez maintenant installer la version souhaitée. Ici, c'est la version 8.4 qui est installée.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Terminalsudo apt install php8.4-{fpm,mysql,gd,cli,curl,mbstring,zip,xml}
-</span></code></pre></div>
-- Assurez-vous maintenant que le service est bien disponible dans la version souhaitée.
-  <strong>Terminal</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Terminalsystemctl list-units --type=service |grep php
-</span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Résultat à l'écranpi@raspberrypi:~ $ systemctl list-units --type=service |grep php
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>php8.4-fpm.service     loaded active running The PHP 8.4 FastCGI Process Manager
-</span></code></pre></div>
-<ul>
-<li>Entrez cette commande pour modifier la version de PHP.Notez que ceci modifie la version de PHP en ligne de commande ( <em>cli</em> : <em>Command Line Interface</em> ). Pour modifier la version de PHP utilisée par Caddy, c'est dans le fichier Caddyfile que la manipulation sera effectuée. Lorsque demandé, entrez le chiffre qui correspond à la version de PHP que vous souhaitez utiliser.
-  <strong>Terminal</strong></li>
-</ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Terminalsudo update-alternatives --config php
-</span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Résultat à l'écranpi@raspberrypi:~ $ sudo update-alternatives --config php
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>There are 3 choices for the alternative php (providing /usr/bin/php).Selection    Path                  Priority    Status
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>php
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>There<span class="w"> </span>are<span class="w"> </span><span class="m">3</span><span class="w"> </span>choices<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>alternative<span class="w"> </span>php<span class="w"> </span><span class="o">(</span>providing<span class="w"> </span>/usr/bin/php<span class="o">)</span>.Selection<span class="w">    </span>Path<span class="w">                  </span>Priority<span class="w">    </span>Status
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>------------------------------------------------------------
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>* 0            /usr/bin/php.default  100         auto mode
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>1            /usr/bin/php.default  100         manual mode
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>2            /usr/bin/php7.4        74         manual mode
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>3            /usr/bin/php8.1        81         manual modePress &lt;enter&gt; to keep the current choice[*], or type selection number: 3
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>update-alternatives: using /usr/bin/php8.1 to provide /usr/bin/php (php) in manual mode
-</span></code></pre></div>
-- Désormais, si vous entrez la commande <code>php -v</code> , vous verrez la version de PHP utilisée en ligne de commande.
-  <strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Résultat à l'écranpi@raspberrypi:~ $ php -v
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>PHP 8.4.16 (cli) (built: Nov 26 2022 14:27:02) (NTS)
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>Copyright (c) The PHP Group
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>Zend Engine v4.1.13, Copyright (c) Zend Technologies
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>with Zend OPcache v8.4.16, Copyright (c), by Zend Technologies
-</span></code></pre></div>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>*<span class="w"> </span><span class="m">0</span><span class="w">            </span>/usr/bin/php.default<span class="w">  </span><span class="m">100</span><span class="w">         </span>auto<span class="w"> </span>mode
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="m">1</span><span class="w">            </span>/usr/bin/php.default<span class="w">  </span><span class="m">100</span><span class="w">         </span>manual<span class="w"> </span>mode
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="m">2</span><span class="w">            </span>/usr/bin/php7.4<span class="w">        </span><span class="m">74</span><span class="w">         </span>manual<span class="w"> </span>mode
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="m">3</span><span class="w">            </span>/usr/bin/php8.1<span class="w">        </span><span class="m">81</span><span class="w">         </span>manual<span class="w"> </span>modePress<span class="w"> </span>&lt;enter&gt;<span class="w"> </span>to<span class="w"> </span>keep<span class="w"> </span>the<span class="w"> </span>current<span class="w"> </span>choice<span class="o">[</span>*<span class="o">]</span>,<span class="w"> </span>or<span class="w"> </span><span class="nb">type</span><span class="w"> </span>selection<span class="w"> </span>number:<span class="w"> </span><span class="m">3</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>update-alternatives:<span class="w"> </span>using<span class="w"> </span>/usr/bin/php8.1<span class="w"> </span>to<span class="w"> </span>provide<span class="w"> </span>/usr/bin/php<span class="w"> </span><span class="o">(</span>php<span class="o">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>manual<span class="w"> </span>mode
+</span></code></pre></div></p>
+</li>
+<li>Désormais, si vous entrez la commande <code>php -v</code> , vous verrez la version de PHP utilisée en ligne de commande.
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>php<span class="w"> </span>-v
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>PHP<span class="w"> </span><span class="m">8</span>.4.16<span class="w"> </span><span class="o">(</span>cli<span class="o">)</span><span class="w"> </span><span class="o">(</span>built:<span class="w"> </span>Nov<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">14</span>:27:02<span class="o">)</span><span class="w"> </span><span class="o">(</span>NTS<span class="o">)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span><span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span>Group
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>Zend<span class="w"> </span>Engine<span class="w"> </span>v4.1.13,<span class="w"> </span>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span><span class="w"> </span>Zend<span class="w"> </span>Technologies
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>with<span class="w"> </span>Zend<span class="w"> </span>OPcache<span class="w"> </span>v8.4.16,<span class="w"> </span>Copyright<span class="w"> </span><span class="o">(</span>c<span class="o">)</span>,<span class="w"> </span>by<span class="w"> </span>Zend<span class="w"> </span>Technologies
+</span></code></pre></div></li>
+</ul>
 <h2 id="caddy">Ajuster Caddy pour utiliser PHP<a class="headerlink" href="#caddy" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Assurez-vous que le service php-fpm avec la version désirée est bien démarré. Pour terminer l'affichage, appuyez sur <code>Ctrl</code>+<code>C</code>.
-  <strong>Terminal</strong></li>
-</ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Terminalsudo systemctl status php8.4-fpm
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.4-fpm
 </span></code></pre></div>
-  <strong>Résultat à l'écran</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>Résultat à l'écranpi@raspberrypi:~ $ sudo systemctl status php8.4-fpm
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>● php8.4-fpm.service - The PHP 8.4 FastCGI Process Manager
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>Loaded: loaded (/lib/systemd/system/php8.4-fpm.service; enabled; vendor preset: enabled)
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>Active: active (running) since Fri 2023-01-06 08:27:36 EST; 33min ago
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>Docs: man:php-fpm8.4(8)
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>Process: 22834 ExecStartPost=/usr/lib/php/php-fpm-socket-helper install /run/php/php-fpm.sock&gt;
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>Main PID: 22831 (php-fpm8.4)
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>Status: "Processes active: 0, idle: 2, Requests: 0, slow: 0, Traffic: 0req/sec"
-</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>Tasks: 3 (limit: 4164)
-</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>CPU: 331ms
-</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>CGroup: /system.slice/php8.4-fpm.service
-</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>├─22831 php-fpm: master process (/etc/php/8.4/fpm/php-fpm.conf)
-</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>├─22832 php-fpm: pool www
-</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>└─22833 php-fpm: pool wwwJan 06 08:27:36 raspberrypi systemd[1]: Starting The PHP 8.4 FastCGI Process Manager...
-</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>Jan 06 08:27:36 raspberrypi systemd[1]: Started The PHP 8.4 FastCGI Process Manager.
-</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>lines 1-16/16 (END)
-</span></code></pre></div>
-- Ajoutez une directive dans le fichier <code>Caddyfile</code> pour transférer les requêtes au serveur PHP FastCGI. Assurez-vous d'utiliser la version de PHP désirée.
+  <div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.4-fpm
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>●<span class="w"> </span>php8.4-fpm.service<span class="w"> </span>-<span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span><span class="m">8</span>.4<span class="w"> </span>FastCGI<span class="w"> </span>Process<span class="w"> </span>Manager
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>Loaded:<span class="w"> </span>loaded<span class="w"> </span><span class="o">(</span>/lib/systemd/system/php8.4-fpm.service<span class="p">;</span><span class="w"> </span>enabled<span class="p">;</span><span class="w"> </span>vendor<span class="w"> </span>preset:<span class="w"> </span>enabled<span class="o">)</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>Active:<span class="w"> </span>active<span class="w"> </span><span class="o">(</span>running<span class="o">)</span><span class="w"> </span>since<span class="w"> </span>Fri<span class="w"> </span><span class="m">2023</span>-01-06<span class="w"> </span><span class="m">08</span>:27:36<span class="w"> </span>EST<span class="p">;</span><span class="w"> </span>33min<span class="w"> </span>ago
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>Docs:<span class="w"> </span>man:php-fpm8.4<span class="o">(</span><span class="m">8</span><span class="o">)</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>Process:<span class="w"> </span><span class="m">22834</span><span class="w"> </span><span class="nv">ExecStartPost</span><span class="o">=</span>/usr/lib/php/php-fpm-socket-helper<span class="w"> </span>install<span class="w"> </span>/run/php/php-fpm.sock&gt;
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>Main<span class="w"> </span>PID:<span class="w"> </span><span class="m">22831</span><span class="w"> </span><span class="o">(</span>php-fpm8.4<span class="o">)</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>Status:<span class="w"> </span><span class="s2">"Processes active: 0, idle: 2, Requests: 0, slow: 0, Traffic: 0req/sec"</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>Tasks:<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>limit:<span class="w"> </span><span class="m">4164</span><span class="o">)</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>CPU:<span class="w"> </span>331ms
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>CGroup:<span class="w"> </span>/system.slice/php8.4-fpm.service
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>├─22831<span class="w"> </span>php-fpm:<span class="w"> </span>master<span class="w"> </span>process<span class="w"> </span><span class="o">(</span>/etc/php/8.4/fpm/php-fpm.conf<span class="o">)</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>├─22832<span class="w"> </span>php-fpm:<span class="w"> </span>pool<span class="w"> </span>www
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>└─22833<span class="w"> </span>php-fpm:<span class="w"> </span>pool<span class="w"> </span>wwwJan<span class="w"> </span><span class="m">06</span><span class="w"> </span><span class="m">08</span>:27:36<span class="w"> </span>raspberrypi<span class="w"> </span>systemd<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Starting<span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span><span class="m">8</span>.4<span class="w"> </span>FastCGI<span class="w"> </span>Process<span class="w"> </span>Manager...
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>Jan<span class="w"> </span><span class="m">06</span><span class="w"> </span><span class="m">08</span>:27:36<span class="w"> </span>raspberrypi<span class="w"> </span>systemd<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Started<span class="w"> </span>The<span class="w"> </span>PHP<span class="w"> </span><span class="m">8</span>.4<span class="w"> </span>FastCGI<span class="w"> </span>Process<span class="w"> </span>Manager.
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>lines<span class="w"> </span><span class="m">1</span>-16/16<span class="w"> </span><span class="o">(</span>END<span class="o">)</span>
+</span></code></pre></div></li>
+<li>Ajoutez une directive dans le fichier <code>Caddyfile</code> pour transférer les requêtes au serveur PHP FastCGI. Assurez-vous d'utiliser la version de PHP désirée.
   <div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>:80<span class="w"> </span><span class="p">{</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">root</span><span class="w"> </span>*<span class="w"> </span>/var/www/monsite
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="k">file_server</span>
 </span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="k">php_fastcgi</span><span class="w"> </span>unix//run/php/php8.4-fpm.sock
 </span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="p">}</span>
-</span></code></pre></div>
-- Créez un fichier nommé <code>phpinfo.php</code> à la racine du site identifiée par la directive <code>root</code> . Dans ce fichier, entrez ce code :
-  <strong>Fichier phpinfo.php</strong></p>
+</span></code></pre></div></li>
+<li>Créez un fichier nommé <code>phpinfo.php</code> à la racine du site identifiée par la directive <code>root</code> . Dans ce fichier, entrez ce code :
+  <strong>Fichier phpinfo.php</strong></li>
+</ul>
 <p><div class="language-php highlight"><span class="filename">Fichier phpinfo.php</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">&lt;?php</span> <span class="nb">phpinfo</span><span class="p">();</span> <span class="cp">?&gt;</span>
 </span></code></pre></div>
 - Pour tester le tout, entrez cet URL dans un navigateur qui a accès à Caddy : http://pi<num> <code>/phpinfo.php</code> (utilisez l'adresse IP du Raspberry Pi) ou, si vous avez un nom de domaine local qui pointe vers cette adresse IP : <code>http://mondomaine.loc/phpinfo.php</code> .Si le module PHP fonctionne, vous devriez voir apparaître à l'écran la liste des configurations PHP actives.</p>
 <h2 id="log">Activer la journalisation des erreurs PHP<a class="headerlink" href="#log" title="Permanent link">&para;</a></h2>
 <p>Tout bon système doit tenir un registre des erreurs rencontrées. Ceci permet notamment de retrouver les causes d'erreurs de programmation.</p>
 <p>Sous PHP, ceci sera réalisé en éditant le fichier <code>/etc/php/8.4/fpm/pool.d/www.conf</code>.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Terminalsudo nano /etc/php/8.4/fpm/pool.d/www.conf
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/php/8.4/fpm/pool.d/www.conf
 </span></code></pre></div>
 <p>Repérez la ligne <code>;catch_workers_output = yes</code>. Pour la retrouver rapidement, appuyez sur les touches <code>Ctrl</code>+<code>W</code> et entrez le mot <code>catch_workers</code>.</p>
 <p>Enlevez le point-virgule au début de la ligne pour la rendre active.</p>
@@ -7776,21 +7758,18 @@
 </span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>catch_workers_output = yes
 </span></code></pre></div>
 <p>Enregistrez les modifications puis redémarrez le service PHP.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Terminalsudo service php8.4-fpm restart
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>php8.4-fpm<span class="w"> </span>restart
 </span></code></pre></div>
 <p>Désormais, vous pouvez voir les erreurs PHP dans le fichier <code>/var/log/php8.4-fpm.log</code>.</p>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Résultat à l'écranpi@raspberrypi:~ $ sudo cat /var/log/php8.4-fpm.log
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>sudo<span class="w"> </span>cat<span class="w"> </span>/var/log/php8.4-fpm.log
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>...
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>[06-Jan-2023 15:41:38] WARNING: [pool www] child 32469 said into stderr: "NOTICE: PHP message: PHP Parse error: syntax error, unexpected token "echo", expecting "," or ";" in /var/www/monsite/index.php on line 3"
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="o">[</span><span class="m">06</span>-Jan-2023<span class="w"> </span><span class="m">15</span>:41:38<span class="o">]</span><span class="w"> </span>WARNING:<span class="w"> </span><span class="o">[</span>pool<span class="w"> </span>www<span class="o">]</span><span class="w"> </span>child<span class="w"> </span><span class="m">32469</span><span class="w"> </span>said<span class="w"> </span>into<span class="w"> </span>stderr:<span class="w"> </span><span class="s2">"NOTICE: PHP message: PHP Parse error: syntax error, unexpected token "</span>echo<span class="s2">", expecting "</span>,<span class="s2">" or "</span><span class="p">;</span><span class="s2">" in /var/www/monsite/index.php on line 3"</span>
 </span></code></pre></div>
 <ul>
 <li>Pour mettre votre système à jour (Recommandation: ne pas faire sur Domotique-Pedago)
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</span></code></pre></div></li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Terminalsudo apt update; sudo apt upgrade
-</span></code></pre></div>
 <h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Procédure fortement inspirée de « Installing the Latest Versions of PHP on Raspberry Pi OS ». PiMyLifeUp. <a href="https://pimylifeup.com/raspberry-pi-latest-php/">https://pimylifeup.com/raspberry-pi-latest-php/</a></li>

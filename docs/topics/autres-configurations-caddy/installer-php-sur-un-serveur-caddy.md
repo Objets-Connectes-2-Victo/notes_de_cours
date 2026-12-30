@@ -11,48 +11,34 @@ Il est également possible de servir des fichiers PHP. Il faudra cependant, comm
 Voici la procédure pour permettre à Caddy de servir des fichiers PHP. L'installation est ici faite sur Raspberry Pi OS.
 
 - Pour savoir si PHP est déjà installé, entrez cette commande : Si PHP est installé, vous verrez la version apparaître. Si la version est correcte, vous pouvez passer aux instructions dans la [section sur Caddy](#caddy). Sinon, poursuivez vers la [section sur l'installation d'une autre version de version de PHP](#version). Si PHP n'est pas installé, vous verrez le message « php: command not found ». Poursuivez les étapes pour procéder à l'installation.
-  **Terminal**
-  
+  ```shell title="Terminal"
+  php -v
   ```
-  Terminalphp -v
-  ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ php -v
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ php -v
   PHP 8.4.16 (cli) (built: Nov 26 2022 14:27:02) (NTS)
   Copyright (c) The PHP Group
   Zend Engine v4.1.13, Copyright (c) Zend Technologies
   with Zend OPcache v8.4.16, Copyright (c), by Zend Technologies
   ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ php -v
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ php -v
   -bash: php: command not found
   ```
 - Comme pour toute installation, commencez par mettre à jour la liste des dépendances.
-  **Terminal**
-  
-  ```
-  Terminalsudo apt update
+  ```shell title="Terminal"
+  sudo apt update
   ```
 - Installez les modules PHP dont vous avez besoin : **Attention** : n'installez pas le module dont le nom est *php* tout court car ceci installera automatiquement Apache, ce qui entrera en conflit avec Caddy.
-  **Terminal**
-  
-  ```
-  Terminalsudo apt install php-fpm php-mysql php-mbstring
+  ```shell title="Terminal"
+  sudo apt install php-fpm php-mysql php-mbstring
   ```
 - Vérifiez le nom du service PHP installé.
-  **Terminal**
-  
+  ```shell title="Terminal"
+  systemctl list-units --type=service |grep php
   ```
-  Terminalsystemctl list-units --type=service |grep php
-  ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ systemctl list-units --type=service |grep php
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ systemctl list-units --type=service |grep php
   php8.4-fpm.service     loaded active running The PHP 8.4 FastCGI Process Manager
   ```
 
@@ -63,58 +49,40 @@ La version de PHP apparaît dans le nom du service obtenu avec de la commande pr
 Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques manipulations pour avoir accès à un dépôt de modules supplémentaires avant de procéder à l'installation.
 
 - Installez le module lsb-release. Il vous permettra d'obtenir de l'information sur votre système.
-  **Terminal**
-  
-  ```
-  Terminalsudo apt install lsb-release
+  ```shell title="Terminal"
+  sudo apt install lsb-release
   ```
 - Obtenez une clé GPG. Ceci est nécessaire quand vous désirez télécharger des modules à partir d'un dépôt tiers. La clé assure que les modules téléchargés proviennent du dépôt demandé.
-  **Terminal**
-  
-  ```
-  Terminalcurl https://packages.sury.org/php/apt.gpg | sudo tee /usr/share/keyrings/suryphp-archive-keyring.gpg >/dev/null
+  ```shell title="Terminal"
+  curl https://packages.sury.org/php/apt.gpg | sudo tee /usr/share/keyrings/suryphp-archive-keyring.gpg >/dev/null
   ```
 - Créez un fichier qui pointe vers le dépôt `https://packages.sury.org/php/` . Remarquez que cette commande se sert du module lsb-release ainsi que de la clé GPG installés plus tôt.
-  **Terminal**
-  
-  ```
-  Terminalecho "deb [signed-by=/usr/share/keyrings/suryphp-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/sury-php.list
+  ```shell title="Terminal"
+  echo "deb [signed-by=/usr/share/keyrings/suryphp-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/sury-php.list
   ```
 - Puisque vous avez modifié le dépôt, remettez à jour la liste des dépendance.
-  **Terminal**
-  
-  ```
-  Terminalsudo apt update
+  ```shell title="Terminal"
+  sudo apt update
   ```
 - Vous pouvez maintenant installer la version souhaitée. Ici, c'est la version 8.4 qui est installée.
-  **Terminal**
-  
-  ```
-  Terminalsudo apt install php8.4-{fpm,mysql,gd,cli,curl,mbstring,zip,xml}
+  ```shell title="Terminal"
+  sudo apt install php8.4-{fpm,mysql,gd,cli,curl,mbstring,zip,xml}
   ```
 - Assurez-vous maintenant que le service est bien disponible dans la version souhaitée.
-  **Terminal**
-  
+  ```shell title="Terminal"
+  systemctl list-units --type=service |grep php
   ```
-  Terminalsystemctl list-units --type=service |grep php
-  ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ systemctl list-units --type=service |grep php
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ systemctl list-units --type=service |grep php
   php8.4-fpm.service     loaded active running The PHP 8.4 FastCGI Process Manager
   ```
 
 - Entrez cette commande pour modifier la version de PHP.Notez que ceci modifie la version de PHP en ligne de commande ( *cli* : *Command Line Interface* ). Pour modifier la version de PHP utilisée par Caddy, c'est dans le fichier Caddyfile que la manipulation sera effectuée. Lorsque demandé, entrez le chiffre qui correspond à la version de PHP que vous souhaitez utiliser.
-  **Terminal**
-  
+  ```shell title="Terminal"
+  sudo update-alternatives --config php
   ```
-  Terminalsudo update-alternatives --config php
-  ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ sudo update-alternatives --config php
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ sudo update-alternatives --config php
   There are 3 choices for the alternative php (providing /usr/bin/php).Selection    Path                  Priority    Status
   ------------------------------------------------------------
   * 0            /usr/bin/php.default  100         auto mode
@@ -124,10 +92,8 @@ Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques
   update-alternatives: using /usr/bin/php8.1 to provide /usr/bin/php (php) in manual mode
   ```
 - Désormais, si vous entrez la commande `php -v` , vous verrez la version de PHP utilisée en ligne de commande.
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ php -v
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ php -v
   PHP 8.4.16 (cli) (built: Nov 26 2022 14:27:02) (NTS)
   Copyright (c) The PHP Group
   Zend Engine v4.1.13, Copyright (c) Zend Technologies
@@ -137,15 +103,11 @@ Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques
 ## Ajuster Caddy pour utiliser PHP {#caddy}
 
 - Assurez-vous que le service php-fpm avec la version désirée est bien démarré. Pour terminer l'affichage, appuyez sur `Ctrl`+`C`.
-  **Terminal**
-  
+  ```shell title="Terminal"
+  sudo systemctl status php8.4-fpm
   ```
-  Terminalsudo systemctl status php8.4-fpm
-  ```
-  **Résultat à l'écran**
-  
-  ```
-  Résultat à l'écranpi@raspberrypi:~ $ sudo systemctl status php8.4-fpm
+  ```shell title="Résultat à l'écran"
+  pi@raspberrypi:~ $ sudo systemctl status php8.4-fpm
   ● php8.4-fpm.service - The PHP 8.4 FastCGI Process Manager
   Loaded: loaded (/lib/systemd/system/php8.4-fpm.service; enabled; vendor preset: enabled)
   Active: active (running) since Fri 2023-01-06 08:27:36 EST; 33min ago
@@ -184,10 +146,8 @@ Tout bon système doit tenir un registre des erreurs rencontrées. Ceci permet n
 
 Sous PHP, ceci sera réalisé en éditant le fichier `/etc/php/8.4/fpm/pool.d/www.conf`.
 
-**Terminal**
-
-```
-Terminalsudo nano /etc/php/8.4/fpm/pool.d/www.conf
+```shell title="Terminal"
+sudo nano /etc/php/8.4/fpm/pool.d/www.conf
 ```
 
 Repérez la ligne `;catch_workers_output = yes`. Pour la retrouver rapidement, appuyez sur les touches `Ctrl`+`W` et entrez le mot `catch_workers`.
@@ -207,27 +167,21 @@ catch_workers_output = yes
 
 Enregistrez les modifications puis redémarrez le service PHP.
 
-**Terminal**
-
-```
-Terminalsudo service php8.4-fpm restart
+```shell title="Terminal"
+sudo service php8.4-fpm restart
 ```
 
 Désormais, vous pouvez voir les erreurs PHP dans le fichier `/var/log/php8.4-fpm.log`.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ sudo cat /var/log/php8.4-fpm.log
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ sudo cat /var/log/php8.4-fpm.log
 ...
 [06-Jan-2023 15:41:38] WARNING: [pool www] child 32469 said into stderr: "NOTICE: PHP message: PHP Parse error: syntax error, unexpected token "echo", expecting "," or ";" in /var/www/monsite/index.php on line 3"
 ```
 
 - Pour mettre votre système à jour (Recommandation: ne pas faire sur Domotique-Pedago)
-  **Terminal**
-  
-  ```
-  Terminalsudo apt update; sudo apt upgrade
+  ```shell title="Terminal"
+  sudo apt update; sudo apt upgrade
   ```
 
 ## Source

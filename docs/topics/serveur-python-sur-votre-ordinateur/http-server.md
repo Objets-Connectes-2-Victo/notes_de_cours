@@ -15,9 +15,7 @@ Pour créer le serveur, nous allons utiliser le module Python nommé [http.serve
 Pour installer http.server, suivez ces étapes :
 
 - Vérifiez si Python 3.X est installé sur votre système en entrant la commande :
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   python3 --version
   ```
 - S'il n'est pas installé, téléchargez-le à partir d'ici : [https://www.python.org/downloads/](https://www.python.org/downloads/) puis suivez les instructions d'installation.
@@ -50,17 +48,13 @@ Pour installer http.server, suivez ces étapes :
   mon_serveur.serve_forever()
   ```
 - Pour démarrer le serveur, il suffit se placer dans le dossier qui contient le script Python puis de lancer le script.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   cd dossier/sousdossier
   python3 mon_serveur.py
   ```
 - Pour effectuer une requête GET sur le serveur, ouvrez un navigateur puis rendez-vous à l'adresse IP du serveur suivie de son port. Par exemple, si le serveur est installé sur votre ordinateur et qu'il utilise le port 8080, rendez-vous à l'adresse `http://127.0.0.1:8080` La valeur affichée par la méthode do_GET() apparaîtra à l'écran. Si un problème survient, vous le verrez dans la fenêtre Terminal.
 - Le serveur peut également être testé avec la commande [curl](https://curl.se/docs/manpage.html) ( *Client URL* ). Le résultat sera simplement affiché dans le terminal.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   curl 127.0.0.1:8080
   ```
   **Résultat à l’écran**

@@ -25,27 +25,21 @@ Il est désormais possible de créer dans le fichier `/var/www/monsite` le fichi
 
 Puisque cette hiérarchie de dossiers n'existe pas à prime abord, il faut la créer.
 
-**Terminal**
-
-```
-Terminalsudo mkdir /var/www
+```shell title="Terminal"
+sudo mkdir /var/www
 sudo mkdir /var/www/monsite
 ```
 
 Et pour créer la page HTML :
 
-**Terminal**
-
-```
-Terminalsudo nano /var/www/monsite/index.html
+```shell title="Terminal"
+sudo nano /var/www/monsite/index.html
 ```
 
 Copiez ce texte dans le fichier :
 
-**Fichier /var/www/monsite/index.html**
-
-```html
-Fichier /var/www/monsite/index.html<!DOCTYPE html>
+```html title="Fichier /var/www/monsite/index.html"
+<!DOCTYPE html>
 <html>
 <head>
 <title>Mon site sous Caddy</title>
@@ -60,18 +54,14 @@ Pour tester cette page Web, entrez l'adresse `localhost` dans un navigateur sur 
 
 Vous pouvez également tester la page avec curl. Ici, pas besoin de l'option `-L` ni de l'option `-k` puisque Caddyfile a été configuré pour répondre sur le port 80 donc aucune redirection vers https.
 
-**Terminal**
-
-```
-Terminalcurl localhost
+```shell title="Terminal"
+curl localhost
 ```
 
 Puisque le Terminal n'est pas un navigateur, vous verrez simplement apparaître à l'écran le code HTML contenu dans le fichier.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ curl localhost
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ curl localhost
 <!DOCTYPE html>
 <html>
 <head>
@@ -89,16 +79,12 @@ Bienvenue dans Caddy!
 
 Pour afficher une page donnée, entrez son nom après localhost.
 
-**Terminal**
-
-```
-Terminalcurl localhost/test.html
+```shell title="Terminal"
+curl localhost/test.html
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ curl localhost/test.html
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ curl localhost/test.html
 <!DOCTYPE html>
 <html>
 <head>

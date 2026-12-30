@@ -7589,10 +7589,9 @@
 <p>Commencez par <a href="https://infocegepvicto.apical.xyz/courses/objets-connectes-2/fiche/activer_la_communication_serie_sous_raspberry_pi/">activer la communication série sous Raspberry Pi</a>.</p>
 <p>Le Pi aura besoin de la bibliothèque Python <a href="https://pyserial.readthedocs.io/en/latest/pyserial_api.html">pyserial</a>.</p>
 <p>Pour l'installer :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Terminalsudo apt install python3-pippython3 -m venv serial-env
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>. serial-env/bin/activate
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip install pyserial
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-pippython3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>serial-env
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>.<span class="w"> </span>serial-env/bin/activate
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>pyserial
 </span></code></pre></div>
 <p>Pour se brancher au port série, le programme Python procédera comme suit. Ajustez <a href="https://infocegepvicto.apical.xyz/courses/objets-connectes-2/fiche/activer_la_communication_serie_sous_raspberry_pi/">le nom du port série,nom</a> selon votre réalité.</p>
 <p><strong>Python</strong></p>
@@ -7641,22 +7640,20 @@
 </span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="s2">  serie.close()</span>
 </span></code></pre></div>
 <p>Lancez le fichier à l'aide de la commande python3.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Terminalpython3 mon_programme.py
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>mon_programme.py
 </span></code></pre></div>
 <p>Vous verrez à l'écran les informations envoyées par Arduino Nano. Il s'agit de chaînes d'octets (présence d'un b avant les apostrophes) et présentées à raison d'une information par ligne (se terminent par \r\n).</p>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Résultat à l'écranpi@raspberrypi:~ $ python3 mon_programme.py 
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>b'1023\\r\\n'
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>b'1023\\r\\n'
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>b'271\\r\\n'
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>b'0\\r\\n'
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>b'863\\r\\n'
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>b'1023\\r\\n'
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>b'790\\r\\n'
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>python3<span class="w"> </span>mon_programme.py<span class="w"> </span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>b<span class="s1">'1023\\r\\n'</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>b<span class="s1">'1023\\r\\n'</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>b<span class="s1">'271\\r\\n'</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>b<span class="s1">'0\\r\\n'</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>b<span class="s1">'863\\r\\n'</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>b<span class="s1">'1023\\r\\n'</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>b<span class="s1">'790\\r\\n'</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>^C
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>Fin du programme, vous avez appuyé sur Ctrl+C.
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>Fermeture du port série.
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>Fin<span class="w"> </span>du<span class="w"> </span>programme,<span class="w"> </span>vous<span class="w"> </span>avez<span class="w"> </span>appuyé<span class="w"> </span>sur<span class="w"> </span>Ctrl+C.
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>Fermeture<span class="w"> </span>du<span class="w"> </span>port<span class="w"> </span>série.
 </span></code></pre></div>
 
 

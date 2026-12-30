@@ -16,20 +16,16 @@ L'[usager que le serveur HTTP utilise](../controler-un-recepteur/usager-utilise-
 
 Pour ajouter l'usager à ce groupe, entrez cette commande (changer `www-data` pour le nom de l'usager s'il est différent sur votre serveur).
 
-**Terminal**
-
-```
-Terminalsudo usermod -a -G dialout www-data
+```shell title="Terminal"
+sudo usermod -a -G dialout www-data
 ```
 
 Il faut ensuite redémarrer le Raspberry Pi afin que l'ajout soit effectif.
 
 Pour vérifier si l'usager a bien été ajouté au groupe :
 
-**Terminal**
-
-```
-Terminalgroups www-data
+```shell title="Terminal"
+groups www-data
 ```
 
 ## Envoyer un signal en PHP sur le port série

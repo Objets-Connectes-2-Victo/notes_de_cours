@@ -7613,13 +7613,11 @@
 <p>Il faut maintenant ajuster les permissions sur ce port. L'usager doit faire partie du groupe <code>dialout</code>.</p>
 <p>L'<a href="../../controler-un-recepteur/usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources/">usager que le serveur HTTP utilise</a> pour accéder au port (<em>www-data</em>) ne fait pas partie de ce groupe par default.</p>
 <p>Pour ajouter l'usager à ce groupe, entrez cette commande (changer <code>www-data</code> pour le nom de l'usager s'il est différent sur votre serveur).</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Terminalsudo usermod -a -G dialout www-data
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span>www-data
 </span></code></pre></div>
 <p>Il faut ensuite redémarrer le Raspberry Pi afin que l'ajout soit effectif.</p>
 <p>Pour vérifier si l'usager a bien été ajouté au groupe :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Terminalgroups www-data
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>groups<span class="w"> </span>www-data
 </span></code></pre></div>
 <h2 id="envoyer-un-signal-en-php-sur-le-port-serie">Envoyer un signal en PHP sur le port série<a class="headerlink" href="#envoyer-un-signal-en-php-sur-le-port-serie" title="Permanent link">&para;</a></h2>
 <p>Pour se brancher au port série, le programme PHP devra utiliser la commande <a href="https://www.php.net/manual/fr/function.fopen.php">fopen()</a>.</p>

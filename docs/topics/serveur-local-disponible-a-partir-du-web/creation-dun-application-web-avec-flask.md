@@ -14,9 +14,7 @@ La procédure qui suit installera les deux librairies globalement sur votre mach
 
 Flask est supporté à partir de la version 3.7 de python. Pour connaitre votre version de Python, entrez la commande suivante dans un terminal
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 python -V
 ```
 
@@ -24,15 +22,11 @@ python -V
 
 Encore une fois dans un terminal, entrez les commandes suivantes :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 pip install Flask
 ```
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 pip install flask-restful
 ```
 

@@ -24,21 +24,15 @@ Attention : je vous explique ici comment effectuer une installation de base non 
 ## Installation sous Linux
 
 - Comme pour toute installation, commencez par mettre à jour le système d'exploitation.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   sudo apt update && sudo apt upgrade
   ```
 - Vous pouvez maintenant installer Mosquitto.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   sudo apt install -y mosquitto mosquitto-clients
   ```
 - Configurez le système pour que Mosquitto soit lancé à chaque démarrage de l'ordinateur.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   sudo systemctl enable mosquitto.service
   ```
 - Vous pouvez maintenant tester votre configuration (voir plus bas).
@@ -47,15 +41,11 @@ Attention : je vous explique ici comment effectuer une installation de base non 
 
 - Assurez-vous que Homebrew est installé sur votre ordinateur en suivant les étapes : [https://apical.xyz/fiches/installer_un_logiciel_sur_un_mac/installation_de_homebrew](https://apical.xyz/fiches/installer_un_logiciel_sur_un_mac/installation_de_homebrew)
 - Vous pouvez maintenant installer Mosquitto.
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   brew install mosquitto
   ```
 - Pour lancer Mosquitto :
-  **Terminal**
-  
-  ```bash
+  ```shell title="Terminal"
   brew services restart mosquitto
   ```
 - Vous pouvez maintenant tester votre configuration (voir plus bas).
@@ -64,17 +54,13 @@ Attention : je vous explique ici comment effectuer une installation de base non 
 
 Pour savoir quelle version de Mosquitto est installée sur un ordinateur donné :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 mosquitto
 ```
 
 ou, sous Mac :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 /usr/local/sbin/mosquitto
 ```
 
@@ -104,17 +90,13 @@ L'information publiée devrait apparaître dans la fenêtre où l'instruction d'
 
 Pour vous abonner au canal `test/bonjour`, entrez cette commande :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 mosquitto_sub -h 127.0.0.1 -t test/bonjour
 ```
 
 Pour publier de l'information sur le canal test/bonjour, entrez cette commande :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 mosquitto_pub -h 127.0.0.1 -t test/bonjour -m "Voici mon message"
 ```
 

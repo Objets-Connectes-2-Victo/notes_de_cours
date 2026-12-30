@@ -22,10 +22,8 @@ Dans le fichier Caddyfile, vous devez ajouter la directive [templates](https://c
 
 L'approche la plus simple consiste à créer un fichier HTML qui contiendra un template (code entre doubles accolades) qui inclut le fichier Markdown.
 
-**HTML**
-
-```html
-HTML<!DOCTYPE html>
+```html title="HTML"
+<!DOCTYPE html>
 <html>
 <head>
 <title>Mon site sous Caddy - page avec Markdown</title>
@@ -63,10 +61,8 @@ Voici les grandes lignes de cette approche :
 
 Voici le code du fichier `markdown.html`. Remarquez que les expressions entre double-accolades sont écrites en langage Go.
 
-**HTML**
-
-```html
-HTML{{/* Fichier markdown.html : permet de servir directement un fichier Markdown avec Caddy */}}
+```html title="HTML"
+{{/* Fichier markdown.html : permet de servir directement un fichier Markdown avec Caddy */}}
 {{/* Ajouter cette directive dans Caddyfile : rewrite /md/* /markdown.html */}}
 {{/* Pour servir le fichier monfichier.md, entrer l'URL mondomaine.loc/md/monfichier (notez : aucune extension)
 {{/* Placer le fichier .md dans le sous-dossier md */}}{{/* Code emprunté (langage Go) : https://github.com/caddyserver/website/blob/master/src/docs/index.html */}}

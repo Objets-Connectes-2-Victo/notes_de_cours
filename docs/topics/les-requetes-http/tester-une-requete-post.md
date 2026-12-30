@@ -8,17 +8,13 @@ Une requête GET est facile à tester en entrant directement son URL dans un nav
 
 `curl` peut aussi tester une requête POST. Il faut alors lui fournir des options spécifiques.
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 curl -X POST -H "Content-Type: application/json" -d '{"nom": "Annie"}' http://192.168.1.145:8080/amis/ajout
 ```
 
 Attention : sous Windows, il faut utiliser des guillemets alentour des données et échapper les guillemets alentour des clés et des valeurs JSON.
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 curl -X POST -H "Content-Type: application/json" -d "{\\"nom\\": \\"Annie\\"}" http://192.168.1.145:8080/amis/ajout
 ```
 

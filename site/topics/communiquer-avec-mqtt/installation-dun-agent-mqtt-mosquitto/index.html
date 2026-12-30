@@ -7666,40 +7666,33 @@
 <h2 id="installation-sous-linux">Installation sous Linux<a class="headerlink" href="#installation-sous-linux" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Comme pour toute installation, commencez par mettre à jour le système d'exploitation.
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</span></code></pre></div></li>
+<li>Vous pouvez maintenant installer Mosquitto.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>mosquitto<span class="w"> </span>mosquitto-clients
+</span></code></pre></div></li>
+<li>Configurez le système pour que Mosquitto soit lancé à chaque démarrage de l'ordinateur.
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>mosquitto.service
+</span></code></pre></div></li>
+<li>Vous pouvez maintenant tester votre configuration (voir plus bas).</li>
 </ul>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
-</span></code></pre></div>
-- Vous pouvez maintenant installer Mosquitto.
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>mosquitto<span class="w"> </span>mosquitto-clients
-</span></code></pre></div>
-- Configurez le système pour que Mosquitto soit lancé à chaque démarrage de l'ordinateur.
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>mosquitto.service
-</span></code></pre></div>
-- Vous pouvez maintenant tester votre configuration (voir plus bas).</p>
 <h2 id="installation-sous-mac">Installation sous Mac<a class="headerlink" href="#installation-sous-mac" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Assurez-vous que Homebrew est installé sur votre ordinateur en suivant les étapes : <a href="https://apical.xyz/fiches/installer_un_logiciel_sur_un_mac/installation_de_homebrew">https://apical.xyz/fiches/installer_un_logiciel_sur_un_mac/installation_de_homebrew</a></li>
 <li>Vous pouvez maintenant installer Mosquitto.
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>brew<span class="w"> </span>install<span class="w"> </span>mosquitto
+</span></code></pre></div></li>
+<li>Pour lancer Mosquitto :
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>brew<span class="w"> </span>services<span class="w"> </span>restart<span class="w"> </span>mosquitto
+</span></code></pre></div></li>
+<li>Vous pouvez maintenant tester votre configuration (voir plus bas).</li>
 </ul>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>brew<span class="w"> </span>install<span class="w"> </span>mosquitto
-</span></code></pre></div>
-- Pour lancer Mosquitto :
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>brew<span class="w"> </span>services<span class="w"> </span>restart<span class="w"> </span>mosquitto
-</span></code></pre></div>
-- Vous pouvez maintenant tester votre configuration (voir plus bas).</p>
 <h2 id="verifier-la-version-installee">Vérifier la version installée<a class="headerlink" href="#verifier-la-version-installee" title="Permanent link">&para;</a></h2>
 <p>Pour savoir quelle version de Mosquitto est installée sur un ordinateur donné :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mosquitto
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mosquitto
 </span></code></pre></div>
 <p>ou, sous Mac :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/usr/local/sbin/mosquitto
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/usr/local/sbin/mosquitto
 </span></code></pre></div>
 <p><strong>Résultat à l’écran</strong></p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>monnom@MacBook-Pro-de-MonNom ~ %/usr/local/sbin/mosquitto
@@ -7721,12 +7714,10 @@
 </ul>
 <p>L'information publiée devrait apparaître dans la fenêtre où l'instruction d'abonnement a été faite.</p>
 <p>Pour vous abonner au canal <code>test/bonjour</code>, entrez cette commande :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mosquitto_sub<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-t<span class="w"> </span>test/bonjour
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mosquitto_sub<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-t<span class="w"> </span>test/bonjour
 </span></code></pre></div>
 <p>Pour publier de l'information sur le canal test/bonjour, entrez cette commande :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mosquitto_pub<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-t<span class="w"> </span>test/bonjour<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Voici mon message"</span>
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mosquitto_pub<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-t<span class="w"> </span>test/bonjour<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Voici mon message"</span>
 </span></code></pre></div>
 <p><img alt="Mosquitto-Test pub/sub" src="../../../assets/2021/12/Mosquitto-TestPubSub.png" /></p>
 

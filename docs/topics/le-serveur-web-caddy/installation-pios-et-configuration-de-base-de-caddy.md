@@ -56,19 +56,15 @@ Caddy peut être installé sous Linux, macOS ou Windows.
 
 Pour arrêter proprement votre Pi qui exécute PiOS Lite:
 
-**Terminal**
-
-```
-Terminalsudo shutdown now
+```shell title="Terminal"
+sudo shutdown now
 ```
 
 ### Installation de Caddy en tant que service
 
 - Lancez ces commandes sur le Pi [<sup>1</sup>](https://caddyserver.com/docs/install#debian-ubuntu-raspbian) :
-  **Terminal**
-  
-  ```
-  Terminalsudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+  ```shell title="Terminal"
+  sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
   sudo apt update
@@ -85,34 +81,26 @@ Sur un système Linux, Caddy est lancé en tant que service. Le service devrait 
 
 Commande pour vérifier si le service est lancé:
 
-**Terminal**
-
-```
-Terminalsudo service caddy status
+```shell title="Terminal"
+sudo service caddy status
 ```
 
 Pour le lancer manuellement:
 
-**Terminal**
-
-```
-Terminalsudo service caddy start
+```shell title="Terminal"
+sudo service caddy start
 ```
 
 Pour arrêter le service:
 
-**Terminal**
-
-```
-Terminalsudo service caddy stop
+```shell title="Terminal"
+sudo service caddy stop
 ```
 
 Pour le redémarrer (arrêt + démarrage), par ex. suite à un changement de configuration:
 
-**Terminal**
-
-```
-Terminalsudo service caddy restart
+```shell title="Terminal"
+sudo service caddy restart
 ```
 
 ## 
@@ -123,16 +111,12 @@ Terminalsudo service caddy restart
 
 Après une installation, il est d'usage de vérifier la version installée.
 
-**Terminal**
-
-```
-Terminalcaddy version
+```shell title="Terminal"
+caddy version
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran~ %caddy version
+```shell title="Résultat à l'écran"
+~ %caddy version
 v2.10.2
 ```
 
@@ -216,26 +200,20 @@ On peut vérifier quels ports TCP sont utilisés par caddy à l'aide de la comma
 
 Le serveur peut être testé avec la commande [curl](https://curl.se/docs/manpage.html) (*Client URL*). Le résultat sera simplement affiché dans le terminal.
 
-**Terminal**
-
-```
-Terminalcurl localhost
+```shell title="Terminal"
+curl localhost
 ```
 
 Si vous n'obtenez aucune réponse, ajoutez l'option `-L`. Ceci assure que curl pourra suivre une redirection. Ceci est nécessaire si Caddy effectue une redirection permanente vers https, ce qui pourrait être le cas selon vos configurations dans Caddyfile.
 
 Notez que si vous utilisez curl pour tester Caddy alors qu'il roule en tant que service, il faudra ajouter l'option `-k` pour permettre une utilisation non sécurisée. Sans cette option, vous obtiendrez le message « curl failed to verify the legitimacy of the server and therefore could not establish a secure connection to it. ».
 
-**Terminal**
-
-```
-Terminalcurl -kL localhost
+```shell title="Terminal"
+curl -kL localhost
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ curl -kL localhost
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ curl -kL localhost
 <html de la page d'accueil>
 ```
 
@@ -249,16 +227,12 @@ Si vous rencontrez ce problème, vous devez tuer le processus qui est resté ouv
 
 Pour retrouver le processus qui utilise le port 443 :
 
-**Terminal**
-
-```
-Terminalsudo lsof -i:443
+```shell title="Terminal"
+sudo lsof -i:443
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran ~ %sudo lsof -i:443
+```shell title="Résultat à l'écran"
+~ %sudo lsof -i:443
 Password:
 COMMAND   PID     USER    FD   TYPE              DEVICE   SIZE/OFF   NODE   NAME
 ...
@@ -271,10 +245,8 @@ On voit ici que le processus 95023 lancé à l'aide de la commande caddy utilise
 
 Pour tuer ce processus :
 
-**Terminal**
-
-```
-Terminalkill -9 95023
+```shell title="Terminal"
+kill -9 95023
 ```
 
 ## Source

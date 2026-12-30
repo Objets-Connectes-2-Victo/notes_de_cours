@@ -10,20 +10,16 @@ Afin de pouvoir utiliser le port série sur le Raspberry Pi vous trouver le nom 
 
 Branchez le Arduino au Raspberry Pi à l'aide du câble USB puis lancez cette commande :
 
-**Terminal**
-
-```
-Terminaldmesg | grep "tty"
+```shell title="Terminal"
+dmesg | grep "tty"
 ```
 
 La dernières ligne devrait correspondre au port sur lequel vous venez de brancher Arduino Nano.
 
 Dans cet exemple, il s'agit de `ttyACM0`. Sur un autre système, on pourrait retrouver quelque chose du genre `ttyUSB0` ou encore `COM3`.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écranpi@raspberrypi:~ $ dmesg | grep "tty"
+```shell title="Résultat à l'écran"
+pi@raspberrypi:~ $ dmesg | grep "tty"
 [ 0.000000] Kernel command line: coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_compat_alsa=0 snd_bcm2835.enable_hdmi=1 video=HDMI-A-1:1600x900M@60 smsc95xx.macaddr=DC:A6:32:67:F4:9A vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000 console=ttyS0,115200 console=tty1 root=PARTUUID=fa153b53-02 rootfstype=ext4 fsck.repair=yes rootwait
 [ 0.000902] printk: console [tty1] enabled
 [ 1.556613] fe201000.serial: ttyAMA0 at MMIO 0xfe201000 (irq = 19, base_baud = 0) is a PL011 rev2

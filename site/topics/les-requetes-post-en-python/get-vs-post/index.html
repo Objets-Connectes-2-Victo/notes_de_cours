@@ -7618,14 +7618,12 @@
 <p>Pour réaliser une requête GET, vous avez plusieurs techniques :</p>
 <ul>
 <li>Entrer un URL dans un navigateur.</li>
-<li>Dans du code HTML, utiliser une balise <code>&lt;a href&gt;</code> .
-  <strong>HTML</strong></li>
+<li>Dans du code HTML, utiliser une balise <code>&lt;a href&gt;</code> .</li>
 </ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;a href="http://192.168.1.145:8080"&gt;Cliquez ici&lt;/a&gt;
+<p><div class="language-html highlight"><span class="filename">HTML</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"http://192.168.1.145:8080"</span><span class="p">&gt;</span>Cliquez ici<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </span></code></pre></div>
 - Dans une fenêtre Terminal, utiliser la commande <code>curl</code> suivie de l'adresse IP ou de l'URL désiré.
-  <strong>Terminal</strong></p>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span><span class="m">192</span>.168.1.145:8080
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span><span class="m">192</span>.168.1.145:8080
 </span></code></pre></div>
 - Dans un programme Python (autre que celui du serveur), utiliser la méthode <code>[requests.get()](https://realpython.com/python-requests/#the-get-request)</code> .
   <strong>Python</strong></p>
@@ -7646,12 +7644,11 @@
 <ul>
 <li>Cliquer sur le bouton de soumission d'un formulaire de type POST.</li>
 <li>Dans une fenêtre Terminal, utiliser la commande <code>curl</code> suivie de l'option <code>-X POST</code> et autres options pour fournir des données avec la requête.
-  <strong>Terminal</strong></li>
+  <div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"nom": "Annie"}'</span><span class="w"> </span>http://192.168.1.145:8080/amis/ajout
+</span></code></pre></div></li>
+<li>Dans un programme Python, utiliser la méthode <code>[requests.post()](https://realpython.com/python-requests/#the-get-request)</code> avec le paramètre <code>data</code> pour fournir des données.
+  <strong>Python</strong></li>
 </ul>
-<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"nom": "Annie"}'</span><span class="w"> </span>http://192.168.1.145:8080/amis/ajout
-</span></code></pre></div>
-- Dans un programme Python, utiliser la méthode <code>[requests.post()](https://realpython.com/python-requests/#the-get-request)</code> avec le paramètre <code>data</code> pour fournir des données.
-  <strong>Python</strong></p>
 <p><div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">reponse</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">'http://192.168.1.145:8080/amis/ajout'</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s1">'nom'</span><span class="p">:</span> <span class="s1">'Annie'</span><span class="p">})</span>
 </span></code></pre></div>
 - Dans un appel AJAX, utiliser <code>fetch()</code> avec la méthode post et autres informations requises.

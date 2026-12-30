@@ -51,9 +51,7 @@ Retrouvez le numéro du processus en cause puis arrêtez ce processus.
 
 Par exemple, si le programme qui lance le serveur s'appelle `mon_serveur.py` :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 ps -ef | egrep "mon_serveur|PID"
 ```
 
@@ -71,9 +69,7 @@ Dans cet exemple, la première ligne correspond au processus qui a lancé le pro
 
 La deuxième colonne contient le numéro du processus (PID). Pour arrêter ce processus, lancez cette commande en remplaçant le dernier chiffre par le PID à tuer.
 
-**Terminal**
-
-```
+```shell title="Terminal"
 kill -9 24811
 ```
 
@@ -83,9 +79,7 @@ Le port est utilisé par un autre processus.
 
 Pour le savoir, faites afficher la liste des processus qui utilisent ce port. Dans cet exemple, http.serve utilise le port 80.
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 sudo lsof -i:80
 ```
 

@@ -63,16 +63,12 @@ Cette technique devrait être privilégiée.
   Python#!/usr/bin python3
   ```
 - Le script Python doit appartenir [au groupe de l'usager que le serveur HTTP utilise](usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources.md) pour accéder aux ressources.
-  **Terminal**
-  
-  ```
-  Terminalchown :www-data mon_script.py
+  ```shell title="Terminal"
+  chown :www-data mon_script.py
   ```
 - Ce groupe doit avoir les droits d'exécution sur ce fichier.
-  **Terminal**
-  
-  ```
-  Terminalchmod g+x mon_script.py
+  ```shell title="Terminal"
+  chmod g+x mon_script.py
   ```
 - Le PHP peut désormais faire appel à ce script sans avoir à préciser `python3` devant son nom.
   ```php title="PHP"

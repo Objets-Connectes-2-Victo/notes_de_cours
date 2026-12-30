@@ -7575,17 +7575,14 @@
 </span></code></pre></div>
 <p>Il est désormais possible de créer dans le fichier <code>/var/www/monsite</code> le fichier HTML qui sera affiché lorsqu'on accèdera à Caddy.</p>
 <p>Puisque cette hiérarchie de dossiers n'existe pas à prime abord, il faut la créer.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Terminalsudo mkdir /var/www
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo mkdir /var/www/monsite
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>/var/www
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>/var/www/monsite
 </span></code></pre></div>
 <p>Et pour créer la page HTML :</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Terminalsudo nano /var/www/monsite/index.html
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/var/www/monsite/index.html
 </span></code></pre></div>
 <p>Copiez ce texte dans le fichier :</p>
-<p><strong>Fichier /var/www/monsite/index.html</strong></p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Fichier /var/www/monsite/index.html<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<div class="language-html highlight"><span class="filename">Fichier /var/www/monsite/index.html</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Mon site sous Caddy<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
@@ -7597,37 +7594,33 @@
 </span></code></pre></div>
 <p>Pour tester cette page Web, entrez l'adresse <code>localhost</code> dans un navigateur sur l'ordinateur sur lequel Caddy roule ou encore entrez l'adresse IP de l'ordinateur sur lequel Caddy roule dans un navigateur sur un autre ordinateur. Vous verrez la page Web apparaître.</p>
 <p>Vous pouvez également tester la page avec curl. Ici, pas besoin de l'option <code>-L</code> ni de l'option <code>-k</code> puisque Caddyfile a été configuré pour répondre sur le port 80 donc aucune redirection vers https.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Terminalcurl localhost
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>localhost
 </span></code></pre></div>
 <p>Puisque le Terminal n'est pas un navigateur, vous verrez simplement apparaître à l'écran le code HTML contenu dans le fichier.</p>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Résultat à l'écranpi@raspberrypi:~ $ curl localhost
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>&lt;!DOCTYPE html&gt;
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>curl<span class="w"> </span>localhost
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>&lt;!DOCTYPE<span class="w"> </span>html&gt;
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>&lt;html&gt;
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>&lt;head&gt;
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>&lt;title&gt;Mon site sous Caddy&lt;/title&gt;
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>&lt;title&gt;Mon<span class="w"> </span>site<span class="w"> </span>sous<span class="w"> </span>Caddy&lt;/title&gt;
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>&lt;/head&gt;
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>&lt;body&gt;
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>Bienvenue dans Caddy!
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>Bienvenue<span class="w"> </span>dans<span class="w"> </span>Caddy!
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>&lt;/body&gt;
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>&lt;/html&gt;
 </span></code></pre></div>
 <h2 id="servir-plusieurs-page-html">Servir plusieurs page HTML<a class="headerlink" href="#servir-plusieurs-page-html" title="Permanent link">&para;</a></h2>
 <p>À partir d'ici, vous pouvez créer autant de pages HTML que désiré et les placer dans le dossier racine du site, spécifié à la directive <code>root</code> dans le fichier <code>Caddyfile</code>.</p>
 <p>Pour afficher une page donnée, entrez son nom après localhost.</p>
-<p><strong>Terminal</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Terminalcurl localhost/test.html
+<div class="language-shell highlight"><span class="filename">Terminal</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>localhost/test.html
 </span></code></pre></div>
-<p><strong>Résultat à l'écran</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Résultat à l'écranpi@raspberrypi:~ $ curl localhost/test.html
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>&lt;!DOCTYPE html&gt;
+<div class="language-shell highlight"><span class="filename">Résultat à l&#x27;écran</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pi@raspberrypi:~<span class="w"> </span>$<span class="w"> </span>curl<span class="w"> </span>localhost/test.html
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>&lt;!DOCTYPE<span class="w"> </span>html&gt;
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>&lt;html&gt;
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>&lt;head&gt;
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>&lt;title&gt;Mon site sous Caddy - test&lt;/title&gt;
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>&lt;title&gt;Mon<span class="w"> </span>site<span class="w"> </span>sous<span class="w"> </span>Caddy<span class="w"> </span>-<span class="w"> </span>test&lt;/title&gt;
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>&lt;/head&gt;
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>&lt;body&gt;
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>Page test
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>Page<span class="w"> </span><span class="nb">test</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>&lt;/body&gt;
 </span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>&lt;/html&gt;
 </span></code></pre></div>

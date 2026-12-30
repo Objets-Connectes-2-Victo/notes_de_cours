@@ -14,9 +14,7 @@ L'adresse du serveur peut être entrée dans un navigateur sur l'ordinateur dist
 
 Il est également possible d'utiliser la commande `curl` à partir d'une fenêtre Terminal, toujours sur l'ordinateur distant :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 curl 192.168.1.145:8080
 ```
 
@@ -26,9 +24,7 @@ Pour vérifier si vous pouvez vous connecter au serveur à partir d'un autre ord
 
 Ouvrez une fenêtre Terminal sur cet ordinateur puis entrez la commande :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 nc -v 192.168.1.145 8080
 ```
 
@@ -54,9 +50,7 @@ L'utilitaire `nmap` offre une autre option pour effectuer cette vérification. V
 
 Sous Linux ou Mac :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 sudo apt-get install nmap
 ```
 
@@ -64,9 +58,7 @@ Sous Windows, il faut le télécharger : [https://nmap.org/download.html](https:
 
 Entrez maintenant cette commande :
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 nmap -p 8080 192.168.1.145
 ```
 

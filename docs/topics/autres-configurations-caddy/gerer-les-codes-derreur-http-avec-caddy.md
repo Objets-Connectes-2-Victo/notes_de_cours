@@ -64,10 +64,8 @@ Voici un exemple simpliste du contenu du fichier 404.html. À vous de l'adapter 
 - Proposer un lien vers la page d'accueil.
 - Afficher un plan du site pour permettre à l'internaute de voir l'ensemble des pages disponibles.
 
-**Fichier 404.html**
-
-```html
-Fichier 404.html<!DOCTYPE html>
+```html title="Fichier 404.html"
+<!DOCTYPE html>
 <html>
 <head>
 <title>Mon site sous Caddy - ressource introuvable</title>

@@ -29,23 +29,17 @@ Il est à noter que certains caractères, par exemple le point d'exclamation, do
 
 Lorsque vous voyez l'invite dquote>, refermez les apostrophes ou guillemets.
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 monnom@MacBook-Pro-de-MonNom ~ %mosquitto_pub -h 127.0.0.1 -t test/bonjour -m "Voici mon message!"
 dquote> "
 ```
 
 Pour que le message soit envoyé directement sans faire apparaître l'invite dquote>, vous pouvez soit remplacer les guillemets par des apostrophes, soit précéder le caractère fautif par un .
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 monnom@MacBook-Pro-de-MonNom ~ %mosquitto_pub -h 127.0.0.1 -t test/bonjour -m 'Voici mon message!'
 ```
 
-**Terminal**
-
-```bash
+```shell title="Terminal"
 monnom@MacBook-Pro-de-MonNom ~ %mosquitto_pub -h 127.0.0.1 -t test/bonjour -m "Voici mon message!"
 ```
