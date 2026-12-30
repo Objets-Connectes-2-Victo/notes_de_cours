@@ -163,13 +163,11 @@ Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques
   lines 1-16/16 (END)
   ```
 - Ajoutez une directive dans le fichier `Caddyfile` pour transférer les requêtes au serveur PHP FastCGI. Assurez-vous d'utiliser la version de PHP désirée.
-  **Fichier Caddyfile,caddyfile**
-  
-  ```
-  Fichier Caddyfile,caddyfile:80 {
-  root * /var/www/monsite
-  file_server
-  php_fastcgi unix//run/php/php8.4-fpm.sock
+  ```caddyfile title="Fichier Caddyfile,caddyfile"
+  :80 {
+      root * /var/www/monsite
+      file_server
+      php_fastcgi unix//run/php/php8.4-fpm.sock
   }
   ```
 - Créez un fichier nommé `phpinfo.php` à la racine du site identifiée par la directive `root` . Dans ce fichier, entrez ce code :

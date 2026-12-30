@@ -29,10 +29,8 @@ Il faudra également configurer Caddy correctement.
 
 En effet, si vous définissez votre site dans le fichier `Caddyfile` comme ceci :
 
-**Fichier Caddyfile,caddyfile**
-
-```
-Fichier Caddyfile,caddyfilelocalhost
+```caddyfile title="Fichier Caddyfile,caddyfile"
+localhost
 respond "Hello, world!"
 ```
 
@@ -46,10 +44,8 @@ Pour que la requête fonctionne, il faut configurer Caddy pour qu'il travaille a
 
 La façon la plus simple d'y parvenir est d'utiliser :80 comme nom de site.
 
-**Fichier Caddyfile,caddyfile**
-
-```
-Fichier Caddyfile,caddyfile:80
+```caddyfile title="Fichier Caddyfile,caddyfile"
+:80
 respond "Hello, world!"
 ```
 

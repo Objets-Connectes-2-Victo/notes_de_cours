@@ -7610,12 +7610,11 @@
 <p>Si vous êtes un adepte du <a href="https://www.markdownguide.org/basic-syntax/">Markdown</a>, vous serez heureux d'apprendre que <a href="https://infocegepvicto.apical.xyz/courses/objets-connectes-2/fiche/installation_et_configuration_de_base_de_caddy/">Caddy</a> offre tout ce qu'il faut pour convertir le Markdown en HTML.</p>
 <h2 id="directive-templates">Directive templates<a class="headerlink" href="#directive-templates" title="Permanent link">&para;</a></h2>
 <p>Dans le fichier Caddyfile, vous devez ajouter la directive <a href="https://caddyserver.com/docs/caddyfile/directives/templates">templates</a> pour indiquer à Caddy qu'il y a des parties à interpréter dans le fichier HTML.</p>
-<p><strong>Fichier Caddyfile,caddyfile</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Fichier Caddyfile,caddyfile:80 {
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    root * /var/www/monsite
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    file_server
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    templates
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>}
+<div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>:80<span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">root</span><span class="w"> </span>*<span class="w"> </span>/var/www/monsite
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">file_server</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">templates</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="approche-simple">Approche simple<a class="headerlink" href="#approche-simple" title="Permanent link">&para;</a></h2>
 <p>L'approche la plus simple consiste à créer un fichier HTML qui contiendra un template (code entre doubles accolades) qui inclut le fichier Markdown.</p>

@@ -10,10 +10,8 @@ Si vous êtes un adepte du [Markdown](https://www.markdownguide.org/basic-syntax
 
 Dans le fichier Caddyfile, vous devez ajouter la directive [templates](https://caddyserver.com/docs/caddyfile/directives/templates) pour indiquer à Caddy qu'il y a des parties à interpréter dans le fichier HTML.
 
-**Fichier Caddyfile,caddyfile**
-
-```
-Fichier Caddyfile,caddyfile:80 {
+```caddyfile title="Fichier Caddyfile,caddyfile"
+:80 {
     root * /var/www/monsite
     file_server
     templates

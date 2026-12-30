@@ -10,13 +10,15 @@ Tout ordinateur qui ne fait pas partie de la liste des adresses permises recevra
 
 Dans cet exemple, les seules adresse IP permises sont `192.168.1.108` et `192.168.1.132`.
 
-**Fichier Caddyfile,caddyfile**
+```caddyfile title="Fichier Caddyfile,caddyfile"
+:80 {
+    ...
 
-```
-Fichier Caddyfile,caddyfile :80 {
-    ...    @adresses_interdites {
+    @adresses_interdites {
         not remote_ip 192.168.1.108 192.168.1.132
-    }    handle @adresses_interdites {
+    }
+
+    handle @adresses_interdites {
         respond "Accès interdit!" 403
     }
 }

@@ -7568,11 +7568,10 @@
 <p>D'abord, il faut utiliser la directive <a href="https://caddyserver.com/docs/caddyfile/directives/root">root</a> pour indiquer à Caddy à quel endroit les fichiers HTML seront placés.</p>
 <p>Ensuite, il faut utiliser la directive <a href="https://caddyserver.com/docs/caddyfile/directives/file_server">file_server</a> pour permettre à Caddy de servir des pages statiques.</p>
 <p>Ici, j'ai configuré la racine pour toutes les requêtes HTTP effectuées sur le port 80.</p>
-<p><strong>Fichier Caddyfile,caddyfile</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Fichier Caddyfile,caddyfile:80 {
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    root * /var/www/monsite
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    file_server
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>}
+<div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>:80<span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">root</span><span class="w"> </span>*<span class="w"> </span>/var/www/monsite
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">file_server</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Il est désormais possible de créer dans le fichier <code>/var/www/monsite</code> le fichier HTML qui sera affiché lorsqu'on accèdera à Caddy.</p>
 <p>Puisque cette hiérarchie de dossiers n'existe pas à prime abord, il faut la créer.</p>

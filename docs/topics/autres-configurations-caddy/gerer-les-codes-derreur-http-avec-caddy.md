@@ -26,23 +26,29 @@ Cette erreur sera rattrapée dans la directive `handle_errors` plus bas.
 
 **handle_response **doit être utilisé pour les erreurs 500 parce que le relai d'un requête vers un proxy (ici le php_fastcgi) est considéré un succès (et pas géré par handle_errors), même si le statut retourné par le proxy est un 5XX finalement.
 
-**Fichier Caddyfile,caddyfile**
+```caddyfile title="Fichier Caddyfile,caddyfile"
+:80 {
+    ...
 
-```
-Fichier Caddyfile,caddyfile:80 {
-    ...    php_fastcgi unix//run/php/phpVOTREVERSION-fpm.sock {
-        try_files {path} {path}/index.html {path}/index.php =404        @error500 status 500
+    php_fastcgi unix//run/php/phpVOTREVERSION-fpm.sock {
+        try_files {path} {path}/index.html {path}/index.php =404
+
+        @error500 status 500
         handle_response @error500 {
             rewrite * /500.html
             file_server
         }
-    }    handle_errors {
+    }
+
+    handle_errors {
         @404 expression `{err.status_code} == 404`
         handle @404 {
             rewrite * /404.html
             file_server
-        }        handle {
-            respond "Erreur non gérée" 
+        }
+
+        handle {
+            respond "Erreur non gérée"
         }
     }
 }

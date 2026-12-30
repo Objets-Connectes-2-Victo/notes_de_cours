@@ -14,10 +14,8 @@ Ensuite, il faut utiliser la directive [file_server](https://caddyserver.com/doc
 
 Ici, j'ai configuré la racine pour toutes les requêtes HTTP effectuées sur le port 80.
 
-**Fichier Caddyfile,caddyfile**
-
-```
-Fichier Caddyfile,caddyfile:80 {
+```caddyfile title="Fichier Caddyfile,caddyfile"
+:80 {
     root * /var/www/monsite
     file_server
 }

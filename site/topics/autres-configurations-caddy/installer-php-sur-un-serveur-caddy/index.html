@@ -7748,12 +7748,11 @@
 </span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>lines 1-16/16 (END)
 </span></code></pre></div>
 - Ajoutez une directive dans le fichier <code>Caddyfile</code> pour transférer les requêtes au serveur PHP FastCGI. Assurez-vous d'utiliser la version de PHP désirée.
-  <strong>Fichier Caddyfile,caddyfile</strong></p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Fichier Caddyfile,caddyfile:80 {
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>root * /var/www/monsite
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>file_server
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>php_fastcgi unix//run/php/php8.4-fpm.sock
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>}
+  <div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>:80<span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">root</span><span class="w"> </span>*<span class="w"> </span>/var/www/monsite
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="k">file_server</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="k">php_fastcgi</span><span class="w"> </span>unix//run/php/php8.4-fpm.sock
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="p">}</span>
 </span></code></pre></div>
 - Créez un fichier nommé <code>phpinfo.php</code> à la racine du site identifiée par la directive <code>root</code> . Dans ce fichier, entrez ce code :
   <strong>Fichier phpinfo.php</strong></p>

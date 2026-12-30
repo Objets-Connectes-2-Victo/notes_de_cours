@@ -7622,18 +7622,16 @@
 </ul>
 <p>Il faudra également configurer Caddy correctement.</p>
 <p>En effet, si vous définissez votre site dans le fichier <code>Caddyfile</code> comme ceci :</p>
-<p><strong>Fichier Caddyfile,caddyfile</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Fichier Caddyfile,caddyfilelocalhost
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>respond "Hello, world!"
+<div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>localhost
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">respond</span><span class="w"> </span><span class="s2">"Hello, world!"</span>
 </span></code></pre></div>
 <p>Vous obtiendrez l'erreur « Ce site ne peut pas fournir de connexion sécurisée. 192.168.1.145 a envoyé une réponse incorrecte. ERR_SSL_PROTOCOL_ERROR ».</p>
 <p><img alt="ERR_SSL_PROTOCOL_ERROR" src="https://infocegepvicto.apical.xyz/medias/fr/ContenuFormation/Caddy-ERR_SSL_PROTOCOL_ERROR.png" /></p>
 <h2 id="port-80">Port 80<a class="headerlink" href="#port-80" title="Permanent link">&para;</a></h2>
 <p>Pour que la requête fonctionne, il faut configurer Caddy pour qu'il travaille avec le port 80.</p>
 <p>La façon la plus simple d'y parvenir est d'utiliser :80 comme nom de site.</p>
-<p><strong>Fichier Caddyfile,caddyfile</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Fichier Caddyfile,caddyfile:80
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>respond "Hello, world!"
+<div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile,caddyfile</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>:80
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">respond</span><span class="w"> </span><span class="s2">"Hello, world!"</span>
 </span></code></pre></div>
 <p>Attention : si votre navigateur a déjà fait une requête HTTP vers le serveur et que Caddy a tenté de convertir le nom de domaine avec HTTPS, le navigateur continuera de tenter d'accéder à HTTPS et vous obtiendrez l'erreur « Ce site est inacessible. 192.168.1.145 n'autorise pas la connexion. ».</p>
 <p><img alt="N'autorise pas la connexion" src="https://infocegepvicto.apical.xyz/medias/fr/ContenuFormation/Caddy-NAutorisePasLaConnexion.png" /></p>
