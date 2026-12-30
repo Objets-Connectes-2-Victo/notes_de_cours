@@ -33,9 +33,7 @@ Pour réaliser une requête GET, vous avez plusieurs techniques :
   curl 192.168.1.145:8080
   ```
 - Dans un programme Python (autre que celui du serveur), utiliser la méthode `[requests.get()](https://realpython.com/python-requests/#the-get-request)` .
-  **Python**
-  
-  ```python
+  ```python title="Python"
   reponse = requests.get('http://192.168.1.145:8080')
   ```
 - Dans un appel AJAX, utiliser `fetch()` .
@@ -66,9 +64,7 @@ Pour effectuer une requête POST, vous pouvez :
   curl -X POST -H "Content-Type: application/json" -d '{"nom": "Annie"}' http://192.168.1.145:8080/amis/ajout
   ```
 - Dans un programme Python, utiliser la méthode `[requests.post()](https://realpython.com/python-requests/#the-get-request)` avec le paramètre `data` pour fournir des données.
-  **Python**
-  
-  ```python
+  ```python title="Python"
   reponse = requests.post('http://192.168.1.145:8080/amis/ajout', data={'nom': 'Annie'})
   ```
 - Dans un appel AJAX, utiliser `fetch()` avec la méthode post et autres informations requises.
@@ -97,8 +93,6 @@ La méthode PUT sert à remplacer un enregistrement complet. Il faut donc fourni
 
 La méthode PATCH, quant à elle, permet de remplacer un enregistrement de façon partielle. Seules les informations à modifier sont requises.
 
-**Python**
-
-```python
+```python title="Python"
 reponse = requests.patch('http://192.168.1.145:8080/amis/modification', data ={'id': 3, 'nom': 'Toto'})
 ```

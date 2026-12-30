@@ -10,9 +10,7 @@ Elles ne font pas partie intégrante du code HTML et elles doivent être chargé
 
 Si vous désirez que votre serveur affiche une image en réponse à une requête HTTP, il faudra traiter cette image dans `do_GET()`.
 
-**Python**
-
-```python
+```python title="Python"
 ...
 elif self.path.endswith('/erreur.png'):
     self.send_response(200, "OK")
@@ -24,9 +22,7 @@ elif self.path.endswith('/erreur.png'):
 
 Et pour que le code HTML puisse charger un fichier CSS :
 
-**Python**
-
-```python
+```python title="Python"
 ...
 elif self.path.endswith('/style.css'):
     self.send_response(200, "OK")

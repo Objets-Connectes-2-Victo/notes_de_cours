@@ -21,9 +21,7 @@ On doit indiquer au serveur WSGI le point d'entrée de notre application. On le 
 
 Exemple d'une application Python et d'un fichier de configuration WSGI
 
-**Python**
-
-```python
+```python title="Python"
 
 ```
 
@@ -39,9 +37,7 @@ if project_home not in sys.path:
 # et on la renomme application pour que le serveur WSGI la reconnaisse  
 from mon_serveur import app as application
 
-**Python**
-
-```python
+```python title="Python"
 
 ```
 

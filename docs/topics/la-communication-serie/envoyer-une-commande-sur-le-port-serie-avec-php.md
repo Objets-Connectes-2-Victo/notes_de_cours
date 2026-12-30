@@ -34,10 +34,12 @@ Pour se brancher au port série, le programme PHP devra utiliser la commande [fo
 
 ```php title="PHP"
 $portSerie = '/dev/ttyACM0';
-$fp = fopen($portSerie, 'w');if (!$fp) {
-echo "Un problème empêche la communication série."; // Plus de détails dans le fichier journal php/fpm
+$fp = fopen($portSerie, 'w');
+if (!$fp) {
+    echo "Un problème empêche la communication série."; // Plus de détails dans le fichier journal php/fpm
 } else {
-fwrite($fp, 'performe_action_1');fclose($fp);
+    fwrite($fp, 'performe_action_1');
+    fclose($fp);
 }
 ```
 

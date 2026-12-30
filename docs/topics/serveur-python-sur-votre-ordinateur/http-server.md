@@ -20,9 +20,7 @@ Pour installer http.server, suivez ces étapes :
   ```
 - S'il n'est pas installé, téléchargez-le à partir d'ici : [https://www.python.org/downloads/](https://www.python.org/downloads/) puis suivez les instructions d'installation.
 - Copiez ce code dans un fichier texte dont l'extension est .py. Il s'agit du code de base que vous serez appelés à modifier puis à compléter au fil de vos apprentissages.
-  **Python**
-  
-  ```python
+  ```python title="Python"
   from http.server import BaseHTTPRequestHandler, HTTPServer
   from datetime import datetime
 

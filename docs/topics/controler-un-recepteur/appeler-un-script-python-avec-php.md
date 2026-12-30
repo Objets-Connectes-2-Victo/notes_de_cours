@@ -19,19 +19,24 @@ Il s'agit de « nettoyer » les variables afin qu'un usager ne puisse pas trafiq
 Dans le cas où la commande peut accepter plusieurs paramètres, il faut la protéger à l'aide de la fonction PHP [escapeshellcmd()](https://www.php.net/manual/fr/function.escapeshellcmd.php).
 
 ```php title="PHP"
+<?php
 $commande = escapeshellcmd("ls $dossiers");
 ```
 
 Dans le cas où il ne doit pas y avoir plus d'un paramètre, il faut le protéger à l'aide de la fonction PHP [escapeshellarg()](https://www.php.net/manual/fr/function.escapeshellarg.php).
 
 ```php title="PHP"
+<?php
 $commande = 'ls ' . escapeshellarg($dossier);
 ```
 
 Dans tous les cas, il est impératif de n'accepter que le ou les paramètres valides.
 
 ```php title="PHP"
-$dossiersPermis = ['jokes', 'logos', 'tempo'];if (in_array($dossier, $dossiersPermis)) {  $commande = escapeshellcmd("ls $dossier");
+<?php
+$dossiersPermis = ['jokes', 'logos', 'tempo'];
+if (in_array($dossier, $dossiersPermis)) {
+    $commande = escapeshellcmd("ls $dossier");
 }
 ```
 
@@ -42,6 +47,7 @@ Une fois sécurisée, la commande pourra être exécutée à l'aide de la foncti
 Un script Python peut être exécuté en ajoutant la commande `python3` devant son nom.
 
 ```php title="PHP"
+<?php
 $commande = escapeshellcmd("python3 /chemin/mon_script.py $parametres");
 $output = shell_exec($commande);
 echo $output;
@@ -52,15 +58,11 @@ echo $output;
 Cette technique devrait être privilégiée.
 
 - Le script Python doit avoir un [shebang](https://infocegepvicto.apical.xyz/courses/objets-connectes-2/fiche/Shebang_ou_hash_bang/) approprié. Important : le shebang doit utiliser un chemin disponible pour l'[usager que le serveur HTTP utilise pour accéder aux ressources](usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources.md). C'est pourquoi il faut laisser le système trouver ce chemin à partir de la variable d'environnement $PATH. Ceci est réalisé à l'aide de ce shebang : Remarquez qu'il n'y a pas de barre oblique avant le mot `python3`. Si le shebang utilise un chemin non disponible pour cet usager, vous obtiendrez une erreur semblable à ceci dans le fichier journal de PHP : « WARNING: [pool www] child 634 said into stderr: "sh: 1: /var/www/monsite/serie.py: Permission denied" ».
-  **Python**
-  
-  ```python
-  Python#!/usr/bin/env python3
+  ```python title="Python"
+  #!/usr/bin/env python3
   ```
-  **Python**
-  
-  ```python
-  Python#!/usr/bin python3
+  ```python title="Python"
+  #!/usr/bin python3
   ```
 - Le script Python doit appartenir [au groupe de l'usager que le serveur HTTP utilise](usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources.md) pour accéder aux ressources.
   ```shell title="Terminal"
@@ -72,6 +74,7 @@ Cette technique devrait être privilégiée.
   ```
 - Le PHP peut désormais faire appel à ce script sans avoir à préciser `python3` devant son nom.
   ```php title="PHP"
+  <?php
   $commande = escapeshellcmd("/chemin/mon_script.py $parametres");
   $output = shell_exec($commande);
   echo $output;

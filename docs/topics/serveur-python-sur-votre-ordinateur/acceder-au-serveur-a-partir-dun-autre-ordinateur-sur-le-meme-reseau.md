@@ -100,9 +100,7 @@ Le problème c'est que parfois, le serveur n'écoute que sur 127.0.0.1 (ou local
 
 Dans cet extrait de code, `MonServeur` est une classe dérivée de `BaseHTTPRequestHandler`.
 
-**Python**
-
-```python
+```python title="Python"
 try:
     host = '0.0.0.0'    # ou host = ''
     port = 8080

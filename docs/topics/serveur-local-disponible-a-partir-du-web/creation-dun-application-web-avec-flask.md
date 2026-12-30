@@ -34,9 +34,7 @@ pip install flask-restful
 
 Voici un exemple simple d'une application web qui retourne un json contenant le message "Hello World" quand on envoie une requête GET à l'adresse `http://127.0.0.1:5000/helloworld`
 
-**Python**
-
-```python
+```python title="Python"
 
 ```
 

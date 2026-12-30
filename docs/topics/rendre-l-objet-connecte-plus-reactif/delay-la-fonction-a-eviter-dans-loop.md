@@ -13,10 +13,13 @@ Plutôt que d'appeler `delay()`, vous pouvez gérer vous-même le délai désir�
 ```cpp title="Arduino (C++)"
 unsigned long delaiMillis = 3000;   // pause de 3 secondes
 unsigned long dernierMillis = 0;
-...void loop() {
+...
+
+void loop() {
   unsigned long millisActu = millis(); 
-  bool delaiDepasse = millisActu - dernierMillis > delaiMillis;  if (delaiDepasse) {
-    ...   //effectuer la tâche qui devait attendre que le délai soit dépassé
+  bool delaiDepasse = millisActu - dernierMillis > delaiMillis;
+  if (delaiDepasse) {
+    ...   // effectuer la tâche qui devait attendre que le délai soit dépassé
     dernierMillis = millisActu; // on repart le décompte
   }
 }

@@ -21,9 +21,7 @@ Pour que le serveur soit robuste, il faut donc englober ses instructions dans de
 
 Le code de la méthode `do_GET()` pourra donc être réécrit comme suit :
 
-**Python**
-
-```python
+```python title="Python"
 try:
     self._set_headers()
     self.wfile.write(b"Ceci est une requete GET!")
@@ -36,9 +34,7 @@ except Exception as e:
 
 Même le code qui lance le serveur sera plus robuste s'il est placé dans un bloc try.
 
-**Python**
-
-```python
+```python title="Python"
 try:
     host = '127.0.0.1'
     port = 8080

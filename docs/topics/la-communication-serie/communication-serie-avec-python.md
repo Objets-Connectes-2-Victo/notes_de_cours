@@ -20,10 +20,9 @@ pip install pyserial
 
 Pour se brancher au port série, le programme Python procédera comme suit. Ajustez [le nom du port série,nom](https://infocegepvicto.apical.xyz/courses/objets-connectes-2/fiche/activer_la_communication_serie_sous_raspberry_pi/) selon votre réalité.
 
-**Python**
-
-```python
-Pythonimport serialserie = serial.Serial("/dev/ttyACM0", 9600)
+```python title="Python"
+import serial
+serie = serial.Serial("/dev/ttyACM0", 9600)
 print(f'Port série : {serie.name}')
 ```
 
@@ -33,24 +32,31 @@ Il est maintenant possible d'envoyer des données via le port série à l'aide d
 
 Ce qu'il y a de particulier avec cette méthode, c'est qu'elle attend en paramètre une [chaîne d'octets](les-chaines-doctets.md) et non une chaîne de caractères.
 
-**Python**
-
-```python
-Python#!/usr/bin/env python3"""
+```python title="Python"
+#!/usr/bin/env python3
+"""
 Envoie des données au Arduino via son port série.
 Paramètres : donnée à envoyer sur le port série. Défaut : '1'
 Auteur : Christiane Lagacé
 Date : 10 janvier 2022
-"""import serial
-import systry:
-  donnee = sys.argv[1]
+"""
+import serial
+import sys
+
+try:
+    donnee = sys.argv[1]
 except IndexError:
-  donnee = '1'serie = serial.Serial("/dev/ttyACM0", 9600)
-print(f'Port série : {serie.name}')try:
-  serie.write(donnee.encode())except Exception as e:
-  print(str(e))finally:
-  print('Fermeture du port série.')
-  serie.close()
+    donnee = '1'
+
+serie = serial.Serial("/dev/ttyACM0", 9600)
+print(f'Port série : {serie.name}')
+try:
+    serie.write(donnee.encode())
+except Exception as e:
+    print(str(e))
+finally:
+    print('Fermeture du port série.')
+    serie.close()
 ```
 
 Dans le cas où les données sont envoyées à un Arduino, assurez-vous que le Arduino ait le temps de compléter son initialisation avant que des données lui soient envoyées.
@@ -63,23 +69,29 @@ Les données seront reçues à l'aide de la méthode [readline()](https://pyseri
 
 Voici un exemple de programme Python qui reçoit des données du port série et les affiche dans la console.
 
-**Python**
-
-```python
-Python#!/usr/bin/env python3"""
+```python title="Python"
+#!/usr/bin/env python3
+"""
 Reçoit les données du port série en provenance du Arduino Nano et les affiche à la console.
 Paramètres : aucun
 Auteur : Christiane Lagacé
 Date : 10 janvier 2022
-"""import serialserie = serial.Serial("/dev/ttyACM0", 9600)
-print(f'Port série : {serie.name}')try:
-  while True:
-    info_recue = serie.readline()
-    print(info_recue)except Exception as e:
-  print(str(e))except KeyboardInterrupt:
-  print('nFin du programme, vous avez appuyé sur Ctrl+C.')finally:
-  print('Fermeture du port série.')
-  serie.close()
+"""
+import serial
+
+serie = serial.Serial("/dev/ttyACM0", 9600)
+print(f'Port série : {serie.name}')
+try:
+    while True:
+        info_recue = serie.readline()
+        print(info_recue)
+except Exception as e:
+    print(str(e))
+except KeyboardInterrupt:
+    print('nFin du programme, vous avez appuyé sur Ctrl+C.')
+finally:
+    print('Fermeture du port série.')
+    serie.close()
 ```
 
 Lancez le fichier à l'aide de la commande python3.

@@ -27,9 +27,7 @@ Soit le code HTML suivant :
 
 Pour retourner le contenu de ce fichier dans do_GET() :
 
-**Python**
-
-```python
+```python title="Python"
 fichier = open('test.html','r').read()
 fichier = fichier.format(titre='Bonjour!', message='Je proviens d\\'un fichier.') 
 self.wfile.write(fichier.encode())

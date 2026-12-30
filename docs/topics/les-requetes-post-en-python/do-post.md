@@ -18,9 +18,7 @@ Contrairement à doGET(), la méthode doPOST() n'a pas l'obligation de retourner
 
 Elle retournera cependant toujours un en-tête HTTP valide avec un [code d'état HTTP](https://apical.xyz/fiches/la_gestion_des_erreurs_002/Les_codes_d_etat_HTTP) qui indique l'état de la réponse.
 
-**Python**
-
-```python
+```python title="Python"
 def do_POST(self):
     try :
         taille = int(self.headers['Content-Length'])

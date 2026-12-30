@@ -11,6 +11,7 @@ Je vous propose une fonction, que j'ai nommée `log_debug()`, qui se charge d'in
 Tel que spécifié dans les commentaires d'en-tête de la fonction, cette fonction utilisera le fichier journal de PHP sauf si vous déclarez une constante DEBUG_LOG_FILE.
 
 ```php title="PHP"
+<?php
 /**
 * Enregistre la date suivie d'une information de débogage dans le fichier journal (log) lorsque DEVEL est à true.
 * @author Christiane Lagacé <christiane.lagace@hotmail.com>
@@ -25,10 +26,13 @@ Tel que spécifié dans les commentaires d'en-tête de la fonction, cette foncti
 *
 * @param String $message Information à inscrire dans le journal.
 */
-function log_debug($message) {    if (defined('DEVEL') && DEVEL === true) {
+function log_debug($message) {
+    if (defined('DEVEL') && DEVEL === true) {
         if (is_array($message) || is_object($message)) {
             $message = print_r($message, true);
-        }        if (defined('DEBUG_LOG_FILE')) {
+        }
+
+        if (defined('DEBUG_LOG_FILE')) {
             error_log(date("F j, Y, g:i a") . " - Message de débogage: $message" . PHP_EOL, 3, DEBUG_LOG_FILE);
         }
         else {

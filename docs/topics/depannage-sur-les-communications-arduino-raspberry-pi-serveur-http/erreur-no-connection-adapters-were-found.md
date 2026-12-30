@@ -28,9 +28,7 @@ Le protocole pour accéder au serveur HTTP n'a pas été spécifié.
 
 Dans l'appel à `requests.post()`, ajoutez `http://` devant l'URL du serveur.
 
-**Python**
-
-```python
+```python title="Python"
 url = 'http://192.168.1.145:8080'
 ...
 resultat = requests.post(url, json.dumps({...}))

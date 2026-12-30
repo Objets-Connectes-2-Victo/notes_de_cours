@@ -20,8 +20,6 @@ Des données en provenance du Arduino utilisent un encodage différent de celui 
 
 Essayez un encodage différent, par exemple `iso-8859-1`.
 
-**Python**
-
-```python
+```python title="Python"
 info = valeur_recue.decode('iso-8859-1')
 ```

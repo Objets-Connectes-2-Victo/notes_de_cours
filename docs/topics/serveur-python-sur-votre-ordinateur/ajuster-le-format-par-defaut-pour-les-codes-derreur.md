@@ -8,9 +8,7 @@ Par défaut, lorsqu'on utilise la méthode `send_error()`, le serveur enverra un
 
 Le code HTML par défaut va comme suit :
 
-**Python**
-
-```python
+```python title="Python"
 <head>
 <title>Error response</title>
 </head>
@@ -24,9 +22,7 @@ Le code HTML par défaut va comme suit :
 
 Vous pouvez modifier le code HTML qui sera affiché en définissant la propriété `error_message_format`.
 
-**Python**
-
-```python
+```python title="Python"
 class MonServeur(BaseHTTPRequestHandler):
     error_message_format = '''
     <head>

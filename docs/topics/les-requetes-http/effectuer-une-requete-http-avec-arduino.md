@@ -14,10 +14,13 @@ Le programme commencera par se connecter au Wi-Fi.
 
 ```cpp title="Arduino (C++)"
 #include <WiFiNINA.h>
-...char ssid[] = "...";
+...
+char ssid[] = "...";
 char pass[] = "...";
 int status = WL_IDLE_STATUS;
-...void setup() {
+...
+
+void setup() {
   // branchement au Wi-Fi
   while (status != WL_CONNECTED)
   {
@@ -37,24 +40,41 @@ Il est d'usage de déclarer des variables globales pour retenir l'adresse IP (ou
 ```cpp title="Arduino (C++)"
 ...
 #include <WiFiClient.h>
-#include <ArduinoHttpClient.h>...
+#include <ArduinoHttpClient.h>
+...
 char ip[] = "192.168.1.112";
-int port = 80;WiFiClient wifi;
-HttpClient client = HttpClient(wifi, ip, port);void setup() {  ...
-}void loop() {
-  int valeur = ...;  if (...) {
+int port = 80;
+WiFiClient wifi;
+HttpClient client = HttpClient(wifi, ip, port);
+
+void setup() {
+  ...
+}
+
+void loop() {
+  int valeur = ...;
+  if (...) {
     envoyer_data(valeur);
   }
-}// Fonction inspirée de https://github.com/arduino-libraries/ArduinoHttpClient/blob/master/examples/SimplePost/SimplePost.ino
+}
+
+// Fonction inspirée de https://github.com/arduino-libraries/ArduinoHttpClient/blob/master/examples/SimplePost/SimplePost.ino
 void envoyer_data(int valeur) {
   Serial.print("Envoi de la valeur ");
   Serial.print(valeur);
-  Serial.println(" au serveur.");  String content_type = "application/json";
-  String donnees = "{\\"valeur\\":" + String(valeur) + "}";  client.post("/test-arduino.php", content_type, donnees);   int etat_http = client.responseStatusCode();
+  Serial.println(" au serveur.");
+
+  String content_type = "application/json";
+  String donnees = "{\\"valeur\\":" + String(valeur) + "}";
+  client.post("/test-arduino.php", content_type, donnees);
+  int etat_http = client.responseStatusCode();
   Serial.print( "Code d'état HTTP : " );
-  Serial.println(etat_http);  String reponse = client.responseBody();
+  Serial.println(etat_http);
+
+  String reponse = client.responseBody();
   Serial.print("Réponse : ");
-  Serial.println(reponse);  delay( 30000 );   // pause de 30 secondes pour ne pas qu'il y ait trop de requêtes HTTP inutilement (oups, le montage n'est plus réactif pendant cette pause!)
+  Serial.println(reponse);
+  delay( 30000 );   // pause de 30 secondes pour ne pas qu'il y ait trop de requêtes HTTP inutilement (oups, le montage n'est plus réactif pendant cette pause!)
 }
 ```
 

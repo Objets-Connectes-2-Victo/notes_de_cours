@@ -24,20 +24,16 @@ J'ai trouvé une citation qui résume bien la différence entre la chaîne de ca
 
 Pour convertir une chaîne de caractères en chaîne d'octets, il suffit d'ajouter la lettre `b` avant les apostrophes ou guillemets qui entourent la chaîne.
 
-**Python**
-
-```python
-Pythonchaine_octets = b"Ceci est une chaine d'octets."
+```python title="Python"
+chaine_octets = b"Ceci est une chaine d'octets."
 ```
 
 Normalement, la chaîne d'octets n'est pas lisible par l'humain. Cependant, Python se charge d'effectuer un affichage symbolique pour qu'on puisse prendre connaissance de son contenu.
 
 C'est pourquoi, si on affiche la valeur d'une chaîne d'octets, Python affichera simplement un b devant la chaîne.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran>>> chaine_octets = b"Ceci est une chaine d'octets."
+```pycon title="Résultat à l'écran"
+>>> chaine_octets = b"Ceci est une chaine d'octets."
 >>> print(chaine_octets)
 b"Ceci est une chaine d'octets."
 >>>
@@ -47,10 +43,8 @@ Avec cette technique de conversion, si on avait tenté d'utiliser un caractère 
 
 Notez dans l'exemple qui suit le î dans le mot chaîne.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran>>> chaine_octets = b"Ceci est une chaîne d'octets."
+```pycon title="Résultat à l'écran"
+>>> chaine_octets = b"Ceci est une chaîne d'octets."
 File "<stdin>", line 1
 SyntaxError: bytes can only contain ASCII literal characters.
 >>>
@@ -60,18 +54,14 @@ SyntaxError: bytes can only contain ASCII literal characters.
 
 Une chaîne d'octets peut également être obtenue en utilisant le constructeur `bytes()`. Il faudra à ce moment spécifier l'encodage à utiliser.
 
-**Python**
-
-```python
-Pythonchaine_octets = bytes("Ceci est une chaine d'octets.", "utf-8")
+```python title="Python"
+chaine_octets = bytes("Ceci est une chaine d'octets.", "utf-8")
 ```
 
 Si on affiche cette chaîne, Python réagira comme si on avait utilisé le modificateur de chaîne b.
 
-**Python**
-
-```python
-Python>>> chaine_octets = bytes("Ceci est une chaine d'octets.", "utf-8")
+```python title="Python"
+>>> chaine_octets = bytes("Ceci est une chaine d'octets.", "utf-8")
 >>> print(chaine_octets)
 b"Ceci est une chaine d'octets."
 >>>
@@ -79,16 +69,12 @@ b"Ceci est une chaine d'octets."
 
 L'avantage de cette technique par rapport au modificateur b, c'est qu'il est possible d'utiliser une plus grande variété de caractères puisque Python se chargera de les encoder.
 
-**Python**
-
-```python
-Pythonchaine_octets = bytes("Ceci est une chaîne d'octets.", "utf-8")
+```python title="Python"
+chaine_octets = bytes("Ceci est une chaîne d'octets.", "utf-8")
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran>>> chaine_octets = bytes("Ceci est une chaîne d'octets.", "utf-8")
+```pycon title="Résultat à l'écran"
+>>> chaine_octets = bytes("Ceci est une chaîne d'octets.", "utf-8")
 >>> print(chaine_octets)
 b"Ceci est une chaxc3xaene d'octets."
 >>>
@@ -98,18 +84,14 @@ b"Ceci est une chaxc3xaene d'octets."
 
 La méthode encode() permet elle aussi convertir une chaîne de caractères en chaîne d'octets. De plus, si l'encodage est utf-8, il n'est pas nécessaire de le spécifier.
 
-**Python**
-
-```python
-Pythonchaine_octets = "Ceci est une chaine d'octets.".encode()
+```python title="Python"
+chaine_octets = "Ceci est une chaine d'octets.".encode()
 ```
 
 Si on affiche cette chaîne, Python réagira comme si on avait utilisé le modificateur de chaîne b.
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran>>> chaine_octets = "Ceci est une chaine d'octets.".encode()
+```pycon title="Résultat à l'écran"
+>>> chaine_octets = "Ceci est une chaine d'octets.".encode()
 >>> print(chaine_octets)
 b"Ceci est une chaine d'octets."
 >>>
@@ -117,16 +99,12 @@ b"Ceci est une chaine d'octets."
 
 Ici encore, il est possible d'utiliser des caractères spéciaux.
 
-**Python**
-
-```python
-Pythonchaine_octets ="Ceci est une chaîne d'octets.".encode()
+```python title="Python"
+chaine_octets ="Ceci est une chaîne d'octets.".encode()
 ```
 
-**Résultat à l'écran**
-
-```
-Résultat à l'écran>>> chaine_octets = "Ceci est une chaîne d'octets.".encode()
+```pycon title="Résultat à l'écran"
+>>> chaine_octets = "Ceci est une chaîne d'octets.".encode()
 >>> print(chaine_octets)
 b"Ceci est une chaxc3xaene d'octets."
 >>>
