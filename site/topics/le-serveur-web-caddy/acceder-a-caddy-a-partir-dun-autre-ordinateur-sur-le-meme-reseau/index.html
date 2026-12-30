@@ -7649,16 +7649,16 @@
 <p>Un nom de domaine local peut être défini en éditant le fichier <code>hosts</code> sur l'ordinateur du client (celui qui tente d'accéder à une page Web).</p>
 <p>Vous trouverez le fichier <code>hosts</code> dans le dossier <code>C:\\Windows\\System32\\drivers\\etc</code> sous Windows ou dans le dossier <code>/etc</code> sous Mac.</p>
 <p>Il suffit d'entrer l'adresse IP de l'ordinateur sur lequel Caddy roule suivi du nom de domaine local désiré.</p>
-<p><strong>Fichier hosts</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Fichier hosts192.168.1.145  mondomaine.loc
+<div class="language-text highlight"><span class="filename">Fichier hosts</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>192.168.1.145  mondomaine.loc
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>192.168.1.145  autredomaine.loc
 </span></code></pre></div>
 <p>Dans le fichier <code>Caddyfile</code>, il faudra faire suivre le nom de domaine local par :80.</p>
-<p><strong>Fichier Caddyfile</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Fichier Caddyfilemondomaine.loc:80 {
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    respond "Bienvenue sur mondomaine.loc!"
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>}autredomaine.loc:80 {
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    respond "Bienvenue sur autredomaine.loc!"}
+<div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mondomaine.loc:80<span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">respond</span><span class="w"> </span><span class="s2">"Bienvenue sur mondomaine.loc!"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>autredomaine.loc:80<span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="k">respond</span><span class="w"> </span><span class="s2">"Bienvenue sur autredomaine.loc!"</span><span class="p">}</span>
 </span></code></pre></div>
 
 

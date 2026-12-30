@@ -160,35 +160,39 @@ Si vous avez installé Caddy sous Linux, vous avez déjà le fichier `/etc/caddy
 
 Voici son contenu de base.
 
-**Fichier Caddyfile**
-
-```
-Fichier Caddyfile# The Caddyfile is an easy way to configure your Caddy web server.
+```caddyfile title="Fichier Caddyfile"
+# The Caddyfile is an easy way to configure your Caddy web server.
 #
-# Unless the file starts with a global options block, the first# uncommented line is always the address of your site.
+# Unless the file starts with a global options block, the first
+# uncommented line is always the address of your site.
 #
 # To use your own domain name (with automatic HTTPS), first make
 # sure your domain's A/AAAA DNS records are properly pointed to
 # this machine's public IP, then replace ":80" below with your
-# domain name.:80 {
-# Set this path to your site's directory.
-root * /usr/share/caddy# Enable the static file server.
-file_server# Another common task is to set up a reverse proxy:
-# reverse_proxy localhost:8080# Or serve a PHP site through php-fpm:
-# php_fastcgi localhost:9000
-}# Refer to the Caddy docs for more information:
+# domain name.
+:80 {
+    # Set this path to your site's directory.
+    root * /usr/share/caddy
+    # Enable the static file server.
+    file_server
+    # Another common task is to set up a reverse proxy:
+    # reverse_proxy localhost:8080
+    # Or serve a PHP site through php-fpm:
+    # php_fastcgi localhost:9000
+}
+# Refer to the Caddy docs for more information:
 # https://caddyserver.com/docs/caddyfile
 ```
 
 Notez que dans le cas où Caddy doit servir plusieurs sites Web, chaque site sera dans sa propre section entourée d'accolades.
 
-**Fichier Caddyfile**
+```caddyfile title="Fichier Caddyfile"
+localhost {
+    respond "Hello, world!"
+}
 
-```
-Fichier Caddyfilelocalhost {
-respond "Hello, world!"
-}monsite.com {
-...
+monsite.com {
+    ...
 }
 ```
 

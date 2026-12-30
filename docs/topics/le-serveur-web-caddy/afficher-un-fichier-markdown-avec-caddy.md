@@ -52,10 +52,8 @@ Voici les grandes lignes de cette approche :
 - Chaque fichier Markdown sera placé dans un sous-dossier. J'ai choisi de l'appeler `md` . Ce sous-dossier est directement sous la racine du site identifiée par la directive `root` .
 - Pour afficher le fichier Markdown `monfichier.md` dans le navigateur, il faut utiliser un URL au format `mondomaine.loc/md/monfichier` . Notez qu'on ne doit pas mettre l'extension du fichier.
 - Le fichier `Caddyfile` se chargera de rediriger toutes les requêtes qui contiennent le dossier `md` vers le fichier `markdown.html` . Cette instruction permet d'y parvenir :
-  **Fichier Caddyfile**
-  
-  ```
-  Fichier Caddyfilerewrite /md/* /markdown.html
+  ```caddyfile title="Fichier Caddyfile"
+  rewrite /md/* /markdown.html
   ```
 - Le fichier `markdown.html` , situé à la racine du site, lira le nom du fichier markdown dans l'URL et il le chargera. Caddy pourra alors interpréter le code Markdown ainsi chargé.
 

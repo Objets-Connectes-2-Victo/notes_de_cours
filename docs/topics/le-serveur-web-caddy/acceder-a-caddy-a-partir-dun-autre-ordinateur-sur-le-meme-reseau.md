@@ -75,20 +75,18 @@ Vous trouverez le fichier `hosts` dans le dossier `C:\\Windows\\System32\\driver
 
 Il suffit d'entrer l'adresse IP de l'ordinateur sur lequel Caddy roule suivi du nom de domaine local désiré.
 
-**Fichier hosts**
-
-```
-Fichier hosts192.168.1.145  mondomaine.loc
+```text title="Fichier hosts"
+192.168.1.145  mondomaine.loc
 192.168.1.145  autredomaine.loc
 ```
 
 Dans le fichier `Caddyfile`, il faudra faire suivre le nom de domaine local par :80.
 
-**Fichier Caddyfile**
-
-```
-Fichier Caddyfilemondomaine.loc:80 {
+```caddyfile title="Fichier Caddyfile"
+mondomaine.loc:80 {
     respond "Bienvenue sur mondomaine.loc!"
-}autredomaine.loc:80 {
+}
+
+autredomaine.loc:80 {
     respond "Bienvenue sur autredomaine.loc!"}
 ```

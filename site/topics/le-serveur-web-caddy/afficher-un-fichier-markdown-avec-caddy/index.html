@@ -7640,11 +7640,10 @@
 <li>Chaque fichier Markdown sera placé dans un sous-dossier. J'ai choisi de l'appeler <code>md</code> . Ce sous-dossier est directement sous la racine du site identifiée par la directive <code>root</code> .</li>
 <li>Pour afficher le fichier Markdown <code>monfichier.md</code> dans le navigateur, il faut utiliser un URL au format <code>mondomaine.loc/md/monfichier</code> . Notez qu'on ne doit pas mettre l'extension du fichier.</li>
 <li>Le fichier <code>Caddyfile</code> se chargera de rediriger toutes les requêtes qui contiennent le dossier <code>md</code> vers le fichier <code>markdown.html</code> . Cette instruction permet d'y parvenir :
-  <strong>Fichier Caddyfile</strong></li>
+  <div class="language-caddyfile highlight"><span class="filename">Fichier Caddyfile</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">rewrite</span><span class="w"> </span>/md/*<span class="w"> </span>/markdown.html
+</span></code></pre></div></li>
+<li>Le fichier <code>markdown.html</code> , situé à la racine du site, lira le nom du fichier markdown dans l'URL et il le chargera. Caddy pourra alors interpréter le code Markdown ainsi chargé.</li>
 </ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Fichier Caddyfilerewrite /md/* /markdown.html
-</span></code></pre></div>
-- Le fichier <code>markdown.html</code> , situé à la racine du site, lira le nom du fichier markdown dans l'URL et il le chargera. Caddy pourra alors interpréter le code Markdown ainsi chargé.</p>
 <p>Voici le code du fichier <code>markdown.html</code>. Remarquez que les expressions entre double-accolades sont écrites en langage Go.</p>
 <div class="language-html highlight"><span class="filename">HTML</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{{/* Fichier markdown.html : permet de servir directement un fichier Markdown avec Caddy */}}
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>{{/* Ajouter cette directive dans Caddyfile : rewrite /md/* /markdown.html */}}
