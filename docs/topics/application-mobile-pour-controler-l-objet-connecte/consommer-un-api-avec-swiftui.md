@@ -108,9 +108,8 @@ struct ContentView: View {
     do {
       // lance la requête HTTP
       let (data, response) = try await URLSession.shared.data(from: url)
-```
 
-// retrouve le code d'état HTTP  
+      // retrouve le code d'état HTTP  
       if let etatHTTP = (response as? HTTPURLResponse)?.statusCode {  
 
         switch etatHTTP {  
@@ -145,12 +144,11 @@ struct ContentView: View {
         }  
     }  
 }
+```
 
 Dans le cas où l'application doit effectuer une requête de type POST, il faudra créer un objet de type URLRequest plutôt que de travailler seulement avec l'objet URL.
 
 **SwiftUI**
-
-```
 
 ```
 
@@ -165,3 +163,4 @@ request.httpBody = jsonData
 // lance la requête HTTP  
 let (data, response) = try await URLSession.shared.data(for: request)  
 ...
+```

@@ -208,8 +208,6 @@ nav:
     - "Interagir avec la météo":
         - "Liste d'API gratuite de service météo": "topics/interagir-avec-la-meteo/liste-dapi-gratuite-de-service-meteo.md"
         - "Capteur GPS NEO-6M": "topics/interagir-avec-la-meteo/capteur-gps-neo-6m.md"
-    - "La programmation en temps réel":
-        - "Brouillon de la leçon": "topics/la-programmation-en-temps-reel/brouillon-de-la-lecon.md"
     - "Communiquer avec MQTT":
         - "Qu'est-ce que MQTT?": "topics/communiquer-avec-mqtt/quest-ce-que-mqtt.md"
         - "Installation d'un agent MQTT Mosquitto": "topics/communiquer-avec-mqtt/installation-dun-agent-mqtt-mosquitto.md"
