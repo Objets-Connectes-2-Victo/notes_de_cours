@@ -29,10 +29,8 @@ Une autre technique de débogage consiste à inscrire des informations sur le mo
 
 Pour utiliser le moniteur série, il faut d'abord l'initialiser.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)void setup()
+```cpp title="Arduino (C++)"
+void setup()
 {
     Serial.begin(9600); // initialisation du moniteur série
     while (!Serial); // Pour s'assurer que le moniteur série est prêt avant de l'utiliser    Serial.println("Démarrage");
@@ -41,10 +39,8 @@ Arduino (C++)void setup()
 
 Ensuite, dans le programme principal, il faut utiliser l'instruction `Serial.println()` pour afficher une information de débogage sur le moniteur série.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)void loop()
+```cpp title="Arduino (C++)"
+void loop()
 {
     if (...)
     {

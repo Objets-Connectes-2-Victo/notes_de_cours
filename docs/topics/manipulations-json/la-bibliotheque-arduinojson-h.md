@@ -20,10 +20,8 @@ Pour installer cette bibliothèque dans Arduino IDE :
 
 Vous devez tout d'abord inclure la bibliothèque.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)#include <ArduinoJson.h>
+```cpp title="Arduino (C++)"
+#include <ArduinoJson.h>
 ```
 
 ### JsonDocument
@@ -34,10 +32,8 @@ Le type [JsonDocument](https://arduinojson.org/v6/api/staticjsondocument/) repr�
 
 La fonction [serializeJson()](https://arduinojson.org/v6/api/json/serializejson/) permet d'encoder des données au format JSON.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int valeur = analogRead(broche_potentiometre);
+```cpp title="Arduino (C++)"
+int valeur = analogRead(broche_potentiometre);
 valeur = map(valeur, pot_min, pot_max, 0, 180);String donnees_format_json;
 JsonDocument doc;
 doc["cle"] = valeur;
@@ -48,10 +44,8 @@ serializeJson(doc, donnees_format_json);
 
 Lorsque le programme Arduino a en main du JSON et qu'il doit en extraire les valeurs, il lui faudra utiliser [deserializeJson()](https://arduinojson.org/v6/api/json/deserializejson/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)JsonDocument doc_reponse;
+```cpp title="Arduino (C++)"
+JsonDocument doc_reponse;
 DeserializationError erreur = deserializeJson(doc_reponse, reponse);if (erreur) {
   Serial.print("Erreur de désérialisation : ");
   Serial.println(erreur.f_str());

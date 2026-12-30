@@ -12,10 +12,8 @@ Dans Arduino IDE, rendez-vous dans le menu Tools / Manage Libraries puis entrez 
 
 Le programme commencera par se connecter au Wi-Fi.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)#include <WiFiNINA.h>
+```cpp title="Arduino (C++)"
+#include <WiFiNINA.h>
 ...char ssid[] = "...";
 char pass[] = "...";
 int status = WL_IDLE_STATUS;
@@ -36,10 +34,8 @@ Il aura besoin de déclarer des bibliothèques supplémentaires pour effectuer l
 
 Il est d'usage de déclarer des variables globales pour retenir l'adresse IP (ou le nom de domaine) du serveur ainsi que son port.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)...
+```cpp title="Arduino (C++)"
+...
 #include <WiFiClient.h>
 #include <ArduinoHttpClient.h>...
 char ip[] = "192.168.1.112";

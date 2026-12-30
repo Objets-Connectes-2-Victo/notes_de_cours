@@ -18,10 +18,8 @@ Ceci fait en sorte que les broches seront faciles à ajuster au besoin.
 
 De plus, l'utilisation de variables ou de constantes auto-documentera les lignes concernées.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)const int BROCHE_SERVO = 9;
+```cpp title="Arduino (C++)"
+const int BROCHE_SERVO = 9;
 const int BROCHE_BUZZER = 3; void setup() {  digitalWrite(BROCHE_BUZZER, HIGH);}
 ```
 
@@ -36,10 +34,8 @@ Un commentaire doit indiquer :
 
 Il est vrai que si on travaille systématiquement avec Git, ces informations sont disponibles dans l'historique Git. Cependant, le fait de les ajouter en haut du programme est tout simple et cela permet d'avoir ces informations sous la main plus rapidement quand on doit retrouver un programme parmi une liste de projets.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)/**
+```cpp title="Arduino (C++)"
+/**
  * Déplace l'arbre d'un servomoteur selon les informations reçues d'un potentiomètre en envoie la position à un serveur HTTP dès que la valeur change mais pas plus d'un envoi aux 10 secondes.
  * Auteur : Christiane Lagacé
  * Inspiré de https://docs.arduino.cc/learn/electronics/servo-motors
@@ -60,10 +56,8 @@ Pour chaque fonction, vous devez indiquer :
 
 Notez que dans un programme Arduino, vous n'avez pas à ajouter un en-tête aux fonctions `setup()` et `loop()`.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)// Envoie une valeur numérique dans une requête POST
+```cpp title="Arduino (C++)"
+// Envoie une valeur numérique dans une requête POST
 // Inspiré de https://github.com/arduino-libraries/ArduinoHttpClient/blob/master/examples/SimplePost/SimplePost.ino
 // Paramètres : int valeur : valeur à envoyer
 void envoyer_data(int valeur) {

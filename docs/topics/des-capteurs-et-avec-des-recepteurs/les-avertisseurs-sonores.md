@@ -44,10 +44,8 @@ Côté fonctionnalités, si vous ne faites que brancher l'avertisseur sonore pas
 
 Sous Arduino, ceci peut être réalisé à l'aide de la fonction [tone()](https://www.arduino.cc/reference/en/language/functions/advanced-io/tone/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)void loop() {
+```cpp title="Arduino (C++)"
+void loop() {
   tone(8, 262, 500); // do
   delay(600);
   tone(8, 294, 500); // ré

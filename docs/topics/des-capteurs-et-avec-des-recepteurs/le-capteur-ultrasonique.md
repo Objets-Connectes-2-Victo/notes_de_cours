@@ -31,10 +31,8 @@ Voici un petit programme de base qui ne fait qu'afficher sur le moniteur série 
 
 Les commentaires dans le code devraient être suffisants pour vous guider.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)/**
+```cpp title="Arduino (C++)"
+/**
  * Test du capteur ultrasonique
  * Auteur : Christiane Lagacé
  * Inspiré de https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/

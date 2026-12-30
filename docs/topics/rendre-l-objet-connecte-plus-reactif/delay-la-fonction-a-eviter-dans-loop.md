@@ -10,10 +10,8 @@ Ceci peut être problématique, par exemple, si vous tentez de contrôler un ré
 
 Plutôt que d'appeler `delay()`, vous pouvez gérer vous-même le délai désiré à l'aide de la fonction [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)unsigned long delaiMillis = 3000;   // pause de 3 secondes
+```cpp title="Arduino (C++)"
+unsigned long delaiMillis = 3000;   // pause de 3 secondes
 unsigned long dernierMillis = 0;
 ...void loop() {
   unsigned long millisActu = millis(); 

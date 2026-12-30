@@ -7600,24 +7600,20 @@
 <h2 id="programmation-sur-arduino">Programmation sur Arduino<a class="headerlink" href="#programmation-sur-arduino" title="Permanent link">&para;</a></h2>
 <p>Pour interagir avec le potentiomètre à l'aide d'un programme Arduino, il faut d'abord déclarer une variable globale pour définir le code de la broche qui recevra le signal du potentiomètre.</p>
 <p>J'ai choisi d'utiliser la broche A2.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Arduino (C++)int broche_potentiometre = A2;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">broche_potentiometre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A2</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Dans la fonction <code>loop()</code>, la valeur du potentiomètre peut être lue à l'aide de la fonction <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/">analogRead()</a>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Arduino (C++)int valeur = analogRead(broche_potentiometre);
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">broche_potentiometre</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Cette fonction peut retourner une valeur située entre 0 et 1023, soit la plus grande valeur possible pour nombre non signé sur 10 bits.</p>
 <p>Pour vérifier ce fait, faites afficher la valeur du potentiomètre dans le moniteur série. Faites tourner le potentiomètre complètement dans un sens puis complètement dans l'autre. Vous verrez dans le moniteur série les valeurs minimale et maximale possibles.</p>
 <p>Une bonne pratique consiste à déclarer des variables globales pour contenir ces valeurs.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Arduino (C++)int pot_min = 0;
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>int pot_max = 1023;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">pot_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kt">int</span><span class="w"> </span><span class="n">pot_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1023</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Une opération typique consiste à ramener la valeur analogique lue sur le potentiomètre dans la plage de valeurs à utiliser.</p>
 <p>Par exemple, si le potentiomètre devait contrôler une composante qui doit prendre une valeur entre 0 et 100, la fonction <a href="https://www.arduino.cc/reference/en/language/functions/math/map/">map()</a> convertira la valeur lue vers la plage désirée. Ainsi, une valeur de 511 dans une plage de 0 à 1023 sera convertie en 50 dans une plage de 0 à 100.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Arduino (C++)valeur = map(valeur, pot_min, pot_max, 0, 100);
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">pot_min</span><span class="p">,</span><span class="w"> </span><span class="n">pot_max</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 </span></code></pre></div>
 
 

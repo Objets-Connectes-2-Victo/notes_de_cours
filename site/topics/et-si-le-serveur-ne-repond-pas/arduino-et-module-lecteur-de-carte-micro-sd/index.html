@@ -7768,44 +7768,41 @@
 <p>La communication avec le module lecteur de carte micro SD utilise la bibliothèque <a href="https://www.arduino.cc/reference/en/language/functions/communication/spi/">SPI</a>. Cette bibliothèque fait partie d'Arduino IDE et n'a pas à être installée.</p>
 <p>Afin de simplifier le code, vous travaillerez avec une seconde bibliothèque : <a href="https://www.arduino.cc/reference/en/libraries/sd/">SD</a>. Elle fait également partie d'Arduino IDE.</p>
 <p>Il suffit d'inclure ces bibliothèques.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Arduino (C++)#include &lt;SPI.h&gt;
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>#include &lt;SD.h&gt;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SPI.h&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SD.h&gt;</span>
 </span></code></pre></div>
 <p>Comme dans tout programme Arduino, il est d'usage de déclarer les broches dans des variables au début du programme.</p>
 <p>Ici, seule la broche CS a besoin d'être déclarée.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Arduino (C++)int broche_cs = 7;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">broche_cs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Dans la méthode <code>setup()</code>, il faut initialiser la communication avec le lecteur de carte à l'aide de la méthode <a href="https://www.arduino.cc/reference/en/libraries/sd/begin/">SD.begin()</a>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Arduino (C++)if (!SD.begin(broche_cs)) {
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  Serial.println("Impossible de communiquer avec le lecteur de carte.");
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  while (1);
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>}
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SD</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">broche_cs</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Impossible de communiquer avec le lecteur de carte."</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="stockage-dans-un-fichier-plat">Stockage dans un fichier plat<a class="headerlink" href="#stockage-dans-un-fichier-plat" title="Permanent link">&para;</a></h3>
 <p>Si vous désirez travailler avec un fichier plat, il faut déclarer une variable de type <code>File</code>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Arduino (C++)File monFichier;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">File</span><span class="w"> </span><span class="n">monFichier</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Si le programme ne travaille qu'avec un seul fichier, la méthode <code>setup()</code> est un bon endroit pour l'ouvrir (<a href="https://www.arduino.cc/reference/en/libraries/sd/open/">SD.open()</a>). Il sera créé s'il n'existe pas.</p>
 <p>Dans le cas où le programme doit travailler avec plusieurs fichiers, il faudra toujours refermer le fichier (<a href="https://www.arduino.cc/reference/en/libraries/sd/close/">SD.close()</a>) avant d'en ouvrir un autre. Ces actions peuvent avoir lieu dans la méthode <code>setup()</code> ou dans la méthode <code>loop()</code> selon vos besoins.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Arduino (C++)monFichier = SD.open("capteur.txt", FILE_WRITE);if (monFichier) {  ...  monFichier.close();} else {
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  Serial.println("Impossible d'ouvrir le fichier capteur.txt.");
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>}
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">monFichier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SD</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="s">"capteur.txt"</span><span class="p">,</span><span class="w"> </span><span class="n">FILE_WRITE</span><span class="p">);</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">monFichier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="p">...</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="n">monFichier</span><span class="p">.</span><span class="n">close</span><span class="p">();</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Impossible d'ouvrir le fichier capteur.txt."</span><span class="p">);</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Entre l'ouverture et la fermeture d'un fichier, on peut le lire à l'aide de <a href="https://www.arduino.cc/reference/en/libraries/sd/read/">SD.read()</a>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Arduino (C++)// tant qu'il y a des données
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>while (monFichier.available()) {
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  Serial.write(monFichier.read());
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>}
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// tant qu'il y a des données</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">monFichier</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">monFichier</span><span class="p">.</span><span class="n">read</span><span class="p">());</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Plusieurs méthodes permettent d'y écrire des données, par exemple <a href="https://www.arduino.cc/reference/en/libraries/sd/print/">SD.print()</a>, <a href="https://www.arduino.cc/reference/en/libraries/sd/println/">SD.println()</a>), <a href="https://www.arduino.cc/reference/en/libraries/sd/write/">SD.write()</a>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Arduino (C++)monFichier.println(valeur);
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">monFichier</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">valeur</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="stockage-dans-une-base-de-donnees-sqlite">Stockage dans une base de données SQLite<a class="headerlink" href="#stockage-dans-une-base-de-donnees-sqlite" title="Permanent link">&para;</a></h3>
 <p>Si vous préférez travailler avec SQLite, sachez que la bibliothèque <a href="../base-de-donnees-sqlite-sur-la-carte-micro-sd/">Sqlite µLogger</a> permet de manipuler une telle base de données sur Arduino.</p>

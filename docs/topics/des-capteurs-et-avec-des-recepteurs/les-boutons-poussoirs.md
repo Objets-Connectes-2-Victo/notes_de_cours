@@ -50,10 +50,8 @@ Il faut ajuster l'instruction [pinMode()](https://www.arduino.cc/reference/en/la
 
 Plutôt que d'utiliser la constante INPUT, on utilisera INPUT_PULLUP.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)pinMode(broche_bouton, INPUT_PULLUP);
+```cpp title="Arduino (C++)"
+pinMode(broche_bouton, INPUT_PULLUP);
 ```
 
 Avec cette instruction, le bouton retournera la valeur HIGH quand il est relâché et LOW quand il est enfoncé.
@@ -62,10 +60,8 @@ Avec cette instruction, le bouton retournera la valeur HIGH quand il est relâch
 
 Quand on utilise une résistance externe, l'instruction pinMode() doit utiliser la valeur INPUT.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)pinMode(broche_bouton, INPUT);
+```cpp title="Arduino (C++)"
+pinMode(broche_bouton, INPUT);
 ```
 
 On a le choix entre une résistance tirée vers le *haut* (source de tension) ou vers le* bas* (mise à la terre).
@@ -102,10 +98,8 @@ Ce code fonctionne pour un montage avec une résistance externe tirée vers le h
 
 Si vous souhaitez utiliser la résistance interne du Arduino ou encore une résistance externe tirée vers le bas, à vous d'y apporter les ajustements requis.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)/**
+```cpp title="Arduino (C++)"
+/**
 * Test d'un bouton qui utilise la résistance tirée vers le haut
 * Auteur : Christiane Lagacé
 * Inspiré de https://roboticsbackend.com/arduino-push-button-tutorial/

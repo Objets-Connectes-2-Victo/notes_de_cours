@@ -88,34 +88,26 @@ Ne mettrez rien sous tension pour l'instant.
 
 Le contrôle du servomoteur est réalisé à l'aide de la bibliothèque [Servo.h](https://www.arduino.cc/reference/en/libraries/servo/).  Vérifiez qu'elle est installée dans l'IDE Arduino:  *Servo by Michael Margolis*
 
-**Arduino (C++)**
-
-```
-Arduino (C++)#include <Servo.h>
+```cpp title="Arduino (C++)"
+#include <Servo.h>
 ```
 
 Il faut déclarer une instance globale de cette classe (en dehors de `setup()` et de `loop()`).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)Servo mon_servo;
+```cpp title="Arduino (C++)"
+Servo mon_servo;
 ```
 
 Une autre variable globale intéressante permet d'indiquer sur quelle broche le servomoteur sera branché.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)const int BROCHE_SERVO = 9;   // le servo recevra le signal de la broche D9
+```cpp title="Arduino (C++)"
+const int BROCHE_SERVO = 9;   // le servo recevra le signal de la broche D9
 ```
 
 Dans la fonction `setup()`, il faut indiquer quelle broche servira à envoyer un signal au servomoteur.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)mon_servo.attach(BROCHE_SERVO);
+```cpp title="Arduino (C++)"
+mon_servo.attach(BROCHE_SERVO);
 ```
 
 Dans la fonction `loop()`, la position du moteur peut être donnée à l'aide de la méthode `write()`.
@@ -126,19 +118,15 @@ Une valeur de 90 placera l'arbre de rotation à l'angle 90 degrés, c'est-à-dir
 
 N'oubliez pas d'ajouter une petite pause après chaque appel à `write()` pour donner le temps au moteur de se rendre à la position demandée avant de lui donner un autre ordre. La pause pourra être plus ou moins longue selon ce que vous désirez réaliser.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)mon_servo.write(90);
+```cpp title="Arduino (C++)"
+mon_servo.write(90);
 delay(15);   // donne le temps au servo de se rendre à la position demandée
 ```
 
 Voici un exemple simple qui déplace l'arbre du moteur à différentes positions.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)/** * Objets Connectés 2
+```cpp title="Arduino (C++)"
+/** * Objets Connectés 2
  * Déplace l'arbre d'un servomoteur aux trois coins cardinaux disponibles, dans le sens anti-horaire puis horaire.
  * Auteurs : Christiane Lagacé et Sébastien Trottier
  * Date : Hiver 2026

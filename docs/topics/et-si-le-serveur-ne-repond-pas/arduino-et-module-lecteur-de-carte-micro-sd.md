@@ -73,10 +73,8 @@ Afin de simplifier le code, vous travaillerez avec une seconde bibliothèque : [
 
 Il suffit d'inclure ces bibliothèques.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)#include <SPI.h>
+```cpp title="Arduino (C++)"
+#include <SPI.h>
 #include <SD.h>
 ```
 
@@ -84,18 +82,14 @@ Comme dans tout programme Arduino, il est d'usage de déclarer les broches dans 
 
 Ici, seule la broche CS a besoin d'être déclarée.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int broche_cs = 7;
+```cpp title="Arduino (C++)"
+int broche_cs = 7;
 ```
 
 Dans la méthode `setup()`, il faut initialiser la communication avec le lecteur de carte à l'aide de la méthode [SD.begin()](https://www.arduino.cc/reference/en/libraries/sd/begin/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)if (!SD.begin(broche_cs)) {
+```cpp title="Arduino (C++)"
+if (!SD.begin(broche_cs)) {
   Serial.println("Impossible de communiquer avec le lecteur de carte.");
   while (1);
 }
@@ -105,30 +99,28 @@ Arduino (C++)if (!SD.begin(broche_cs)) {
 
 Si vous désirez travailler avec un fichier plat, il faut déclarer une variable de type `File`.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)File monFichier;
+```cpp title="Arduino (C++)"
+File monFichier;
 ```
 
 Si le programme ne travaille qu'avec un seul fichier, la méthode `setup()` est un bon endroit pour l'ouvrir ([SD.open()](https://www.arduino.cc/reference/en/libraries/sd/open/)). Il sera créé s'il n'existe pas.
 
 Dans le cas où le programme doit travailler avec plusieurs fichiers, il faudra toujours refermer le fichier ([SD.close()](https://www.arduino.cc/reference/en/libraries/sd/close/)) avant d'en ouvrir un autre. Ces actions peuvent avoir lieu dans la méthode `setup()` ou dans la méthode `loop()` selon vos besoins.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)monFichier = SD.open("capteur.txt", FILE_WRITE);if (monFichier) {  ...  monFichier.close();} else {
+```cpp title="Arduino (C++)"
+monFichier = SD.open("capteur.txt", FILE_WRITE);
+if (monFichier) {
+  ...
+  monFichier.close();
+} else {
   Serial.println("Impossible d'ouvrir le fichier capteur.txt.");
 }
 ```
 
 Entre l'ouverture et la fermeture d'un fichier, on peut le lire à l'aide de [SD.read()](https://www.arduino.cc/reference/en/libraries/sd/read/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)// tant qu'il y a des données
+```cpp title="Arduino (C++)"
+// tant qu'il y a des données
 while (monFichier.available()) {
   Serial.write(monFichier.read());
 }
@@ -136,10 +128,8 @@ while (monFichier.available()) {
 
 Plusieurs méthodes permettent d'y écrire des données, par exemple [SD.print()](https://www.arduino.cc/reference/en/libraries/sd/print/), [SD.println()](https://www.arduino.cc/reference/en/libraries/sd/println/)), [SD.write()](https://www.arduino.cc/reference/en/libraries/sd/write/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)monFichier.println(valeur);
+```cpp title="Arduino (C++)"
+monFichier.println(valeur);
 ```
 
 ### Stockage dans une base de données SQLite

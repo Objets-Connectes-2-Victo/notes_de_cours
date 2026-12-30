@@ -7674,29 +7674,26 @@
 </ul>
 <h2 id="utilisation">Utilisation<a class="headerlink" href="#utilisation" title="Permanent link">&para;</a></h2>
 <p>Vous devez tout d'abord inclure la bibliothèque.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Arduino (C++)#include &lt;ArduinoJson.h&gt;
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ArduinoJson.h&gt;</span>
 </span></code></pre></div>
 <h3 id="jsondocument">JsonDocument<a class="headerlink" href="#jsondocument" title="Permanent link">&para;</a></h3>
 <p>Le type <a href="https://arduinojson.org/v6/api/staticjsondocument/">JsonDocument</a> représente les données que vous voulez sérialiser en JSON ou le résultat de la désérialisation d'une chaîne JSON.</p>
 <h3 id="encodage">Encodage<a class="headerlink" href="#encodage" title="Permanent link">&para;</a></h3>
 <p>La fonction <a href="https://arduinojson.org/v6/api/json/serializejson/">serializeJson()</a> permet d'encoder des données au format JSON.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Arduino (C++)int valeur = analogRead(broche_potentiometre);
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>valeur = map(valeur, pot_min, pot_max, 0, 180);String donnees_format_json;
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>JsonDocument doc;
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>doc["cle"] = valeur;
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>serializeJson(doc, donnees_format_json);
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">broche_potentiometre</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">pot_min</span><span class="p">,</span><span class="w"> </span><span class="n">pot_max</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">);</span><span class="n">String</span><span class="w"> </span><span class="n">donnees_format_json</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">JsonDocument</span><span class="w"> </span><span class="n">doc</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">doc</span><span class="p">[</span><span class="s">"cle"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valeur</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">serializeJson</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span><span class="w"> </span><span class="n">donnees_format_json</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="decodage">Décodage<a class="headerlink" href="#decodage" title="Permanent link">&para;</a></h3>
 <p>Lorsque le programme Arduino a en main du JSON et qu'il doit en extraire les valeurs, il lui faudra utiliser <a href="https://arduinojson.org/v6/api/json/deserializejson/">deserializeJson()</a>.</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Arduino (C++)JsonDocument doc_reponse;
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>DeserializationError erreur = deserializeJson(doc_reponse, reponse);if (erreur) {
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  Serial.print("Erreur de désérialisation : ");
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  Serial.println(erreur.f_str());
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  return;
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>}int score = doc_reponse["score"];
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">JsonDocument</span><span class="w"> </span><span class="n">doc_reponse</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">DeserializationError</span><span class="w"> </span><span class="n">erreur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deserializeJson</span><span class="p">(</span><span class="n">doc_reponse</span><span class="p">,</span><span class="w"> </span><span class="n">reponse</span><span class="p">);</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">erreur</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Erreur de désérialisation : "</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">erreur</span><span class="p">.</span><span class="n">f_str</span><span class="p">());</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">doc_reponse</span><span class="p">[</span><span class="s">"score"</span><span class="p">];</span>
 </span></code></pre></div>
 
 

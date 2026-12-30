@@ -16,10 +16,8 @@ Commençons dès maintenant notre premier programme.
 
 - Installez l'éditeur à partir du site officiel : [https://docs.arduino.cc/software/ide-v2](https://docs.arduino.cc/software/ide-v2)
 - Dès le départ, vous aurez le squelette d'un programme Arduino. Il s'agit de [code Arduino (C++)](https://www.arduino.cc/reference/en/) .
-  **Arduino (C++)**
-  
-  ```
-  Arduino (C++)void setup() {
+  ```cpp title="Arduino (C++)"
+  void setup() {
     // put your setup code here, to run once:}void loop() {
     // put your main code here, to run repeatedly:}
   ```
@@ -31,10 +29,8 @@ Commençons dès maintenant notre premier programme.
 - Dans le haut de l'écran, dans la zone Select Board , sélectionnez le Arduino Nano 33 IoT. ![Select Board](https://infocegepvicto.apical.xyz/medias/fr/ContenuFormation/ArduinoIDE-SelectBoard.png)
 - Vous devez installer la bibliothèque WiFiNINA dans l'IDE pour que le programme puisse l'utiliser. Rendez-vous dans le menu Tools / Manage Libraries puis entrez `wifinina` dans la zone de recherche. Installez la bibliothèque WifiNINA by Arduino . ![Installation de la bibliothèque WifiNINA](https://infocegepvicto.apical.xyz/medias/fr/ContenuFormation/ArduinoIDE-InstallWifiNINALibrary.png)
 - Copiez maintenant ce code dans l'éditeur. Ce programme provient de la documentation Arduino : [https://docs.arduino.cc/tutorials/nano-33-iot/wifi-connection](https://docs.arduino.cc/tutorials/nano-33-iot/wifi-connection) . Prenez soin d'y entrer les informations de connexion de votre réseau Wi-Fi. Notez que le réseau doit être en 2.4 GHz pour que Arduino puisse s'y brancher.
-  **Arduino (C++)**
-  
-  ```
-  Arduino (C++)/**
+  ```cpp title="Arduino (C++)"
+  /**
    * Programme test pour brancher le Arduino Nano 33 IoT au Wi-Fi à l'aide du module NINA-W102.
    * Source : https://docs.arduino.cc/tutorials/nano-33-iot/wifi-connection
   */

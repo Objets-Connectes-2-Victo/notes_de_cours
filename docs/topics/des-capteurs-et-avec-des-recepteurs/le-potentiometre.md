@@ -34,18 +34,14 @@ Pour interagir avec le potentiomètre à l'aide d'un programme Arduino, il faut 
 
 J'ai choisi d'utiliser la broche A2.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int broche_potentiometre = A2;
+```cpp title="Arduino (C++)"
+int broche_potentiometre = A2;
 ```
 
 Dans la fonction `loop()`, la valeur du potentiomètre peut être lue à l'aide de la fonction [analogRead()](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int valeur = analogRead(broche_potentiometre);
+```cpp title="Arduino (C++)"
+int valeur = analogRead(broche_potentiometre);
 ```
 
 Cette fonction peut retourner une valeur située entre 0 et 1023, soit la plus grande valeur possible pour nombre non signé sur 10 bits.
@@ -54,10 +50,8 @@ Pour vérifier ce fait, faites afficher la valeur du potentiomètre dans le moni
 
 Une bonne pratique consiste à déclarer des variables globales pour contenir ces valeurs.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int pot_min = 0;
+```cpp title="Arduino (C++)"
+int pot_min = 0;
 int pot_max = 1023;
 ```
 
@@ -65,8 +59,6 @@ Une opération typique consiste à ramener la valeur analogique lue sur le poten
 
 Par exemple, si le potentiomètre devait contrôler une composante qui doit prendre une valeur entre 0 et 100, la fonction [map()](https://www.arduino.cc/reference/en/language/functions/math/map/) convertira la valeur lue vers la plage désirée. Ainsi, une valeur de 511 dans une plage de 0 à 1023 sera convertie en 50 dans une plage de 0 à 100.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)valeur = map(valeur, pot_min, pot_max, 0, 100);
+```cpp title="Arduino (C++)"
+valeur = map(valeur, pot_min, pot_max, 0, 100);
 ```

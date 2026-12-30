@@ -7497,9 +7497,8 @@
 
 <h1 id="lire-les-donnees-recues-via-le-port-serie-sous-arduino">Lire les données reçues via le port série sous Arduino<a class="headerlink" href="#lire-les-donnees-recues-via-le-port-serie-sous-arduino" title="Permanent link">&para;</a></h1>
 <p>Pour recevoir un signal du port série en C++ sous Arduino :</p>
-<p><strong>Arduino (C++)</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Arduino (C++)if (Serial.available()) // si au moins un caractère a été reçu du port série {  String commande = Serial.readStringUntil('\\n');  if (commande.trim() ==  "COMMANDE" ) {  ...
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>}
+<div class="language-cpp highlight"><span class="filename">Arduino (C++)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Serial</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="c1">// si au moins un caractère a été reçu du port série {  String commande = Serial.readStringUntil('\\n');  if (commande.trim() ==  "COMMANDE" ) {  ...</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">}</span>
 </span></code></pre></div>
 
 

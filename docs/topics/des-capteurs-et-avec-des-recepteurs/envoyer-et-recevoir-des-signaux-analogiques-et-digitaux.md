@@ -29,10 +29,8 @@ On utilisera une broche analogique, par exemple, pour communiquer avec un potent
 
 Le programme Arduino pourra lire la valeur du potentiomètre à l'aide d'une instruction [analogRead()](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int valeur = analogRead(A0);   // lecture de la valeur reçue sur la broche A0
+```cpp title="Arduino (C++)"
+int valeur = analogRead(A0);   // lecture de la valeur reçue sur la broche A0
 ```
 
 Notez que le Arduino ne peut pas envoyer un signal sur les broches analogiques, il peut seulement recevoir un signal de ces broches.
@@ -50,10 +48,8 @@ Il faut d'ailleurs commencer par préciser dans la fonction `setup()` le sens du
 - OUTPUT si le Arduino envoie un signal à la broche
 - INPUT si le Arduino reçoit un signal de la broche.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)void setup() {  pinMode(BROCHE_BUZZER, OUTPUT);
+```cpp title="Arduino (C++)"
+void setup() {  pinMode(BROCHE_BUZZER, OUTPUT);
   ...
 }
 ```
@@ -62,28 +58,22 @@ Les broches digitales envoient ou reçoivent un signal qui peut prendre seulemen
 
 On utilisera une broche digitale, par exemple, pour vérifier si un bouton est pressé ou non. Le programme Arduino utilisera alors une instruction [digitalRead()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)int etat = digitalRead(BROCHE_BOUTON);
+```cpp title="Arduino (C++)"
+int etat = digitalRead(BROCHE_BOUTON);
 ```
 
 La broche digitale permet également au Arduino d'envoyer un signal à un récepteur, par exemple pour allumer ou pour éteindre une DEL.
 
 Ceci sera réalisé à l'aide de [digitalWrite()](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/).
 
-**Arduino (C++)**
-
-```
-Arduino (C++)digitalWrite(BROCHE_DEL, HIGH);
+```cpp title="Arduino (C++)"
+digitalWrite(BROCHE_DEL, HIGH);
 ```
 
 Dans le cas où le signal doit n'être envoyé que d'une durée limitée, il faudra ajouter une pause puis envoyer un signal LOW.
 
-**Arduino (C++)**
-
-```
-Arduino (C++)digitalWrite(BROCHE_DEL, HIGH);
+```cpp title="Arduino (C++)"
+digitalWrite(BROCHE_DEL, HIGH);
 delay(500); 
 digitalWrite(BROCHE_DEL, LOW);
 ```

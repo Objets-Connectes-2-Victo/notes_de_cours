@@ -26,10 +26,8 @@ Le principe du programme qui roule sur un microcontrôleur est le suivant : une 
 
 Voilà pourquoi vous retrouvez ceci comme squelette de base d'un programme :
 
-**Arduino (C++)**
-
-```
-Arduino (C++)void setup() {
+```cpp title="Arduino (C++)"
+void setup() {
   // put your setup code here, to run once:}void loop() {
   // put your main code here, to run repeatedly:}
 ```
