@@ -19,7 +19,7 @@ theme:
         icon: material/brightness-4
         name: Passer au mode clair
   features:
-    - navigation.sections
+    - navigation.tabs
     - navigation.top
     - navigation.indexes
     - search.suggest
@@ -52,175 +52,176 @@ plugins:
 
 nav:
   - "Accueil": "index.md"
-  - "Déroulement du cours":
-      - "Bienvenue!": "topics/deroulement-du-cours/bienvenue.md"
-      - "Plan de cours": "topics/deroulement-du-cours/plan-de-cours.md"
-  - "Où trouver de l'aide":
-      - "Horaire et coordonnées de Sébastien Trottier": "topics/ou-trouver-de-l-aide/horaire-et-coordonnees-de-sebastien-trottier.md"
-  - "Extraits de code tirés des notes de cours ou du Web":
-      - "Est-ce que je peux utiliser du code emprunté?": "topics/extraits-de-code-tires-des-notes-de-cours-ou-du-web/est-ce-que-je-peux-utiliser-du-code-emprunte.md"
-  - "Un serveur et des objets":
-      - "Communication entre le serveur et les objets": "topics/un-serveur-et-des-objets/communication-entre-le-serveur-et-les-objets.md"
-      - "Quel serveur pour mon système domotique DIY?": "topics/un-serveur-et-des-objets/quel-serveur-pour-mon-systeme-domotique-diy.md"
-  - "Le serveur Web Caddy":
-      - "Installation PiOS et configuration de base de Caddy": "topics/le-serveur-web-caddy/installation-pios-et-configuration-de-base-de-caddy.md"
-      - "Accéder à Caddy à partir d'un autre ordinateur sur le même réseau": "topics/le-serveur-web-caddy/acceder-a-caddy-a-partir-dun-autre-ordinateur-sur-le-meme-reseau.md"
-      - "Afficher un fichier HTML avec Caddy": "topics/le-serveur-web-caddy/afficher-un-fichier-html-avec-caddy.md"
-      - "Afficher un fichier Markdown avec Caddy": "topics/le-serveur-web-caddy/afficher-un-fichier-markdown-avec-caddy.md"
-  - "Exercice 1":
-      - "Serveur Web Caddy": "topics/exercice-1/serveur-web-caddy.md"
-  - "Travailler avec Arduino Nano":
-      - "Le Arduino Nano": "topics/travailler-avec-arduino-nano/le-arduino-nano.md"
-      - "Les broches du Arduino Nano Classic": "topics/travailler-avec-arduino-nano/les-broches-du-arduino-nano-classic.md"
-      - "Les broches du Arduino Nano IoT": "topics/travailler-avec-arduino-nano/les-broches-du-arduino-nano-iot.md"
-  - "Éditer un programme sur le Arduino Nano":
-      - "Le langage de programmation Arduino (C++)": "topics/editer-un-programme-sur-le-arduino-nano/le-langage-de-programmation-arduino-c.md"
-      - "Quel éditeur pour Arduino Nano?": "topics/editer-un-programme-sur-le-arduino-nano/quel-editeur-pour-arduino-nano.md"
-      - "Câble USB pour Arduino": "topics/editer-un-programme-sur-le-arduino-nano/cable-usb-pour-arduino.md"
-      - "Mon premier programme pour Arduino Nano 33 IoT": "topics/editer-un-programme-sur-le-arduino-nano/mon-premier-programme-pour-arduino-nano-33-iot.md"
-      - "Documenter ses programmes Arduino": "topics/editer-un-programme-sur-le-arduino-nano/documenter-ses-programmes-arduino.md"
-      - "Déboguer un programme sur le Arduino Nano": "topics/editer-un-programme-sur-le-arduino-nano/deboguer-un-programme-sur-le-arduino-nano.md"
-  - "Des capteurs et avec des récepteurs":
-      - "Envoyer et recevoir des signaux analogiques et digitaux": "topics/des-capteurs-et-avec-des-recepteurs/envoyer-et-recevoir-des-signaux-analogiques-et-digitaux.md"
-      - "Brancher une DEL au Raspberry Pi": "topics/des-capteurs-et-avec-des-recepteurs/brancher-une-del-au-raspberry-pi.md"
-      - "Le potentiomètre": "topics/des-capteurs-et-avec-des-recepteurs/le-potentiometre.md"
-      - "Le capteur ultrasonique": "topics/des-capteurs-et-avec-des-recepteurs/le-capteur-ultrasonique.md"
-      - "Les avertisseurs sonores": "topics/des-capteurs-et-avec-des-recepteurs/les-avertisseurs-sonores.md"
-      - "Les boutons poussoirs": "topics/des-capteurs-et-avec-des-recepteurs/les-boutons-poussoirs.md"
-  - "Les servomoteurs":
-      - "Qu'est-ce qu'un servomoteur?": "topics/les-servomoteurs/quest-ce-quun-servomoteur.md"
-      - "Contrôler un servomoteur avec Arduino": "topics/les-servomoteurs/controler-un-servomoteur-avec-arduino.md"
-  - "Exercice 2":
-      - "Création d'un objet non connecté": "topics/exercice-2/creation-dun-objet-non-connecte.md"
-  - "Autres configurations Caddy":
-      - "Installer PHP sur un serveur Caddy": "topics/autres-configurations-caddy/installer-php-sur-un-serveur-caddy.md"
-      - "Installer MySQL sur un serveur Caddy": "topics/autres-configurations-caddy/installer-mysql-sur-un-serveur-caddy.md"
-      - "Gérer les codes d'erreur HTTP avec Caddy": "topics/autres-configurations-caddy/gerer-les-codes-derreur-http-avec-caddy.md"
-      - "Restreindre l'accès à certaines adresses IP": "topics/autres-configurations-caddy/restreindre-lacces-a-certaines-adresses-ip.md"
-  - "Manipulations JSON":
-      - "La bibliothèque ArduinoJson.h": "topics/manipulations-json/la-bibliotheque-arduinojson-h.md"
-  - "Les requêtes HTTP":
-      - "Effectuer une requête HTTP avec Arduino": "topics/les-requetes-http/effectuer-une-requete-http-avec-arduino.md"
-      - "Tester une requête POST": "topics/les-requetes-http/tester-une-requete-post.md"
-      - "$_POST vs file_get_contents('php://input')": "topics/les-requetes-http/post-vs-file-get-contentsphp-input.md"
-      - "Fichier PHP qui réagit à une requête HTTP": "topics/les-requetes-http/fichier-php-qui-reagit-a-une-requete-http.md"
-  - "Travailler avec un fichier journal PHP":
-      - "Écrire dans un fichier journal en PHP": "topics/travailler-avec-un-fichier-journal-php/ecrire-dans-un-fichier-journal-en-php.md"
-  - "Enregistrer les informations d'un capteur":
-      - "Enregistrer quoi, quand, comment?": "topics/enregistrer-les-informations-d-un-capteur/enregistrer-quoi-quand-comment.md"
-  - "Rendre l'objet connecté plus réactif":
-      - "delay() : la fonction à éviter dans loop()": "topics/rendre-l-objet-connecte-plus-reactif/delay-la-fonction-a-eviter-dans-loop.md"
-      - "Simuler le multitâche sur Arduino": "topics/rendre-l-objet-connecte-plus-reactif/simuler-le-multitache-sur-arduino.md"
-      - "Bibliothèques pour exécution asynchrone (non-bloquante)": "topics/rendre-l-objet-connecte-plus-reactif/bibliotheques-pour-execution-asynchrone-non-bloquante.md"
-  - "Exercice 3":
-      - "Mon premier objet connecté": "topics/exercice-3/mon-premier-objet-connecte.md"
-  - "Exercice 4":
-      - "Enregistrement des données d'un capteur ultrasonique": "topics/exercice-4/enregistrement-des-donnees-dun-capteur-ultrasonique.md"
-  - "Examen 1":
-      - "Grille de correction": "topics/examen-1/grille-de-correction.md"
-  - "Contrôler un récepteur":
-      - "Envoyer un signal du serveur vers le Arduino Nano": "topics/controler-un-recepteur/envoyer-un-signal-du-serveur-vers-le-arduino-nano.md"
-      - "Usager utilisé par le serveur HTTP pour accéder aux ressources": "topics/controler-un-recepteur/usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources.md"
-      - "Appeler un script Python avec PHP": "topics/controler-un-recepteur/appeler-un-script-python-avec-php.md"
-  - "La communication série":
-      - "La communication série sous Arduino": "topics/la-communication-serie/la-communication-serie-sous-arduino.md"
-      - "Utiliser la communication série sous Raspberry Pi": "topics/la-communication-serie/utiliser-la-communication-serie-sous-raspberry-pi.md"
-      - "Communication série avec Python": "topics/la-communication-serie/communication-serie-avec-python.md"
-      - "Les chaînes d'octets": "topics/la-communication-serie/les-chaines-doctets.md"
-      - "Envoyer une commande sur le port série avec PHP": "topics/la-communication-serie/envoyer-une-commande-sur-le-port-serie-avec-php.md"
-      - "Lire les données reçues via le port série sous Arduino": "topics/la-communication-serie/lire-les-donnees-recues-via-le-port-serie-sous-arduino.md"
-  - "Exercice 5":
-      - "Contrôler un récepteur": "topics/exercice-5/controler-un-recepteur.md"
-  - "Boîtier pour le prototype et alimentation":
-      - "Pour protéger le prototype": "topics/boitier-pour-le-prototype-et-alimentation/pour-proteger-le-prototype.md"
-      - "Mettre le Arduino Nano sous tension sans ordinateur": "topics/boitier-pour-le-prototype-et-alimentation/mettre-le-arduino-nano-sous-tension-sans-ordinateur.md"
-      - "Fab Lab": "topics/boitier-pour-le-prototype-et-alimentation/fab-lab.md"
-  - "Enjeux de sécurité":
-      - "Les risques reliés aux objets connectés": "topics/enjeux-de-securite/les-risques-relies-aux-objets-connectes.md"
-      - "Choisir la bonne carte électronique pour développer son objet connecté": "topics/enjeux-de-securite/choisir-la-bonne-carte-electronique-pour-developper-son-objet-connecte.md"
-      - "Sécurité physique": "topics/enjeux-de-securite/securite-physique.md"
-      - "Chiffrer les communications sans fil": "topics/enjeux-de-securite/chiffrer-les-communications-sans-fil.md"
-      - "Processus de pairage": "topics/enjeux-de-securite/processus-de-pairage.md"
-  - "Exercice 6":
-      - "Sécurité de l'objet connecté": "topics/exercice-6/securite-de-lobjet-connecte.md"
-  - "Et si le serveur ne répond pas":
-      - "Accumulation des données sur l'objet connecté": "topics/et-si-le-serveur-ne-repond-pas/accumulation-des-donnees-sur-lobjet-connecte.md"
-      - "Arduino et module lecteur de carte Micro SD": "topics/et-si-le-serveur-ne-repond-pas/arduino-et-module-lecteur-de-carte-micro-sd.md"
-      - "Base de données SQLite sur la carte micro SD": "topics/et-si-le-serveur-ne-repond-pas/base-de-donnees-sqlite-sur-la-carte-micro-sd.md"
-      - "Synchronisation des données entre l'objet connecté et le serveur": "topics/et-si-le-serveur-ne-repond-pas/synchronisation-des-donnees-entre-lobjet-connecte-et-le-serveur.md"
-  - "Exercice 7":
-      - "Stocker des informations dans un fichier plat sur l'objet connecté": "topics/exercice-7/stocker-des-informations-dans-un-fichier-plat-sur-lobjet-connecte.md"
-  - "Examen 2":
-      - "Grille de correction": "topics/examen-2/grille-de-correction-2.md"
-  - "Projet de session":
-      - "Objet connecté avec API et application mobile ou web": "topics/projet-de-session/objet-connecte-avec-api-et-application-mobile-ou-web.md"
-      - "Objet connecté sonore pour le Festival de Musique Actuelle de Victoriaville - H2025": "topics/projet-de-session/objet-connecte-sonore-pour-le-festival-de-musique-actuelle-de-victoriaville-h2025.md"
-      - "Objet connecté mobile et sonore pour le Festival de Musique Actuelle de Victoriaville H2026": "topics/projet-de-session/objet-connecte-mobile-et-sonore-pour-le-festival-de-musique-actuelle-de-victoriaville-h2026.md"
-      - "Contrôle de moteurs DC avec le pilote L298N": "topics/projet-de-session/controle-de-moteurs-dc-avec-le-pilote-l298n.md"
-      - "Roues Mecanum (omnidirectionnelles)": "topics/projet-de-session/roues-mecanum-omnidirectionnelles.md"
-      - "Télécommande Bluetooth via BLE NUS": "topics/projet-de-session/telecommande-bluetooth-via-ble-nus.md"
-      - "Lecture Audio avec convertisseur audio Freenove et lecteur Carte MicroSD": "topics/projet-de-session/lecture-audio-avec-convertisseur-audio-freenove-et-lecteur-carte-microsd.md"
-      - "Pilotage du Robot : Raspberry Pi comme Contrôleur Central": "topics/projet-de-session/pilotage-du-robot-raspberry-pi-comme-controleur-central.md"
-      - "Lecture de luminosité à l'aide d'une photorésistance": "topics/projet-de-session/lecture-de-luminosite-a-laide-dune-photoresistance.md"
-      - "Grille d'évaluation": "topics/projet-de-session/grille-devaluation.md"
-  - "Application mobile pour contrôler l'objet connecté":
-      - "Consommer un API avec SwiftUI": "topics/application-mobile-pour-controler-l-objet-connecte/consommer-un-api-avec-swiftui.md"
-  - "Éditeurs Python":
-      - "Quel éditeur utiliser pour développer le serveur HTTP en Python?": "topics/editeurs-python/quel-editeur-utiliser-pour-developper-le-serveur-http-en-python.md"
-      - "Quel éditeur pour éditer les scripts Python sur le Raspberry Pi": "topics/editeurs-python/quel-editeur-pour-editer-les-scripts-python-sur-le-raspberry-pi.md"
-  - "Serveur Python sur votre ordinateur":
-      - "http.server": "topics/serveur-python-sur-votre-ordinateur/http-server.md"
-      - "Un serveur plus robuste": "topics/serveur-python-sur-votre-ordinateur/un-serveur-plus-robuste.md"
-      - "Ajuster le format par défaut pour les codes d'erreur": "topics/serveur-python-sur-votre-ordinateur/ajuster-le-format-par-defaut-pour-les-codes-derreur.md"
-      - "Ajouter des actions accessibles via l'URL": "topics/serveur-python-sur-votre-ordinateur/ajouter-des-actions-accessibles-via-lurl.md"
-      - "Images et feuilles de style": "topics/serveur-python-sur-votre-ordinateur/images-et-feuilles-de-style.md"
-      - "Accéder au serveur à partir d'un autre ordinateur sur le même réseau": "topics/serveur-python-sur-votre-ordinateur/acceder-au-serveur-a-partir-dun-autre-ordinateur-sur-le-meme-reseau.md"
-      - "Contrôler l'accès au serveur": "topics/serveur-python-sur-votre-ordinateur/controler-lacces-au-serveur.md"
-      - "Placer le code HTML dans un fichier": "topics/serveur-python-sur-votre-ordinateur/placer-le-code-html-dans-un-fichier.md"
-  - "Dépannage sur http.server":
-      - "Erreur « [Errno 48] Address already in use »": "topics/depannage-sur-http-server/erreur-errno-48-address-already-in-use.md"
-      - "Erreur « TypeError: a bytes-like object is required, not 'str' »": "topics/depannage-sur-http-server/erreur-typeerror-a-bytes-like-object-is-required-not-str.md"
-  - "Les requêtes POST en Python":
-      - "GET vs POST": "topics/les-requetes-post-en-python/get-vs-post.md"
-      - "do_POST()": "topics/les-requetes-post-en-python/do-post.md"
-  - "Requêtes SQLite avec Python":
-      - "Comment accéder à SQLite avec Python": "topics/requetes-sqlite-avec-python/comment-acceder-a-sqlite-avec-python.md"
-  - "Dépannage sur Arduino":
-      - "Erreur « avrdude: stk500_recv(): programmer is not responding »": "topics/depannage-sur-arduino/erreur-avrdude-stk500-recv-programmer-is-not-responding.md"
-  - "Objets connectés avec Arduino Nano Classic":
-      - "Arduino et Raspberry Pi": "topics/objets-connectes-avec-arduino-nano-classic/arduino-et-raspberry-pi.md"
-      - "Ajouter du Wi-Fi à Arduino Nano": "topics/objets-connectes-avec-arduino-nano-classic/ajouter-du-wi-fi-a-arduino-nano.md"
-  - "Dépannage sur les communications Arduino - Raspberry Pi - serveur HTTP":
-      - "Erreur « could not open port /dev/ttyUSB0 »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-could-not-open-port-dev-ttyusb0.md"
-      - "Erreur « No connection adapters were found »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-no-connection-adapters-were-found.md"
-      - "Erreur « 'utf-8' codec can't decode byte »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-utf-8-codec-cant-decode-byte.md"
-  - "Carte ESP8266":
-      - "Qu'est-ce que l'ESP8266?": "topics/carte-esp8266/quest-ce-que-lesp8266.md"
-      - "Les broches de la carte ESP8266-01": "topics/carte-esp8266/les-broches-de-la-carte-esp8266-01.md"
-      - "Quelques faits à connaître lorsqu'on utilise une carte ESP8266 avec un Arduino": "topics/carte-esp8266/quelques-faits-a-connaitre-lorsquon-utilise-une-carte-esp8266-avec-un-arduino.md"
-      - "Téléverser un programme sur l'ESP8266 à l'aide de Arduino": "topics/carte-esp8266/televerser-un-programme-sur-lesp8266-a-laide-de-arduino.md"
-      - "Fournir le Wi-Fi au Arduino à l'aide de l'ESP8266": "topics/carte-esp8266/fournir-le-wi-fi-au-arduino-a-laide-de-lesp8266.md"
-  - "Serveur local disponible à partir du Web":
-      - "Serveur WSGI": "topics/serveur-local-disponible-a-partir-du-web/serveur-wsgi.md"
-      - "Création d'un application web avec Flask": "topics/serveur-local-disponible-a-partir-du-web/creation-dun-application-web-avec-flask.md"
-      - "Hébergement d'un projet Flask sur un serveur WSGI": "topics/serveur-local-disponible-a-partir-du-web/hebergement-dun-projet-flask-sur-un-serveur-wsgi.md"
-  - "Interagir avec la météo":
-      - "Liste d'API gratuite de service météo": "topics/interagir-avec-la-meteo/liste-dapi-gratuite-de-service-meteo.md"
-      - "Capteur GPS NEO-6M": "topics/interagir-avec-la-meteo/capteur-gps-neo-6m.md"
-  - "La programmation en temps réel":
-      - "Brouillon de la leçon": "topics/la-programmation-en-temps-reel/brouillon-de-la-lecon.md"
-  - "Communiquer avec MQTT":
-      - "Qu'est-ce que MQTT?": "topics/communiquer-avec-mqtt/quest-ce-que-mqtt.md"
-      - "Installation d'un agent MQTT Mosquitto": "topics/communiquer-avec-mqtt/installation-dun-agent-mqtt-mosquitto.md"
-  - "Dépannage sur MQTT":
-      - "Invite dquote> avec mosquitto_pub": "topics/depannage-sur-mqtt/invite-dquote-avec-mosquitto-pub.md"
-  - "Objets connectés avec Lego Mindstorm":
-      - "Programmer la brique Lego Mindstorm EV3": "topics/objets-connectes-avec-lego-mindstorm/programmer-la-brique-lego-mindstorm-ev3.md"
-      - "Utilisation de la distribution linux EV3DEV": "topics/objets-connectes-avec-lego-mindstorm/utilisation-de-la-distribution-linux-ev3dev.md"
-  - "Serveur infonuagique":
-      - "Cayenne": "topics/serveur-infonuagique/cayenne.md"
-  - "Les scénarios":
-      - "IFTTT": "topics/les-scenarios/ifttt.md"
+  - "Notes de cours":
+    - "Déroulement du cours":
+        - "Bienvenue!": "topics/deroulement-du-cours/bienvenue.md"
+        - "Plan de cours": "topics/deroulement-du-cours/plan-de-cours.md"
+    - "Où trouver de l'aide":
+        - "Horaire et coordonnées de Sébastien Trottier": "topics/ou-trouver-de-l-aide/horaire-et-coordonnees-de-sebastien-trottier.md"
+    - "Extraits de code tirés des notes de cours ou du Web":
+        - "Est-ce que je peux utiliser du code emprunté?": "topics/extraits-de-code-tires-des-notes-de-cours-ou-du-web/est-ce-que-je-peux-utiliser-du-code-emprunte.md"
+    - "Un serveur et des objets":
+        - "Communication entre le serveur et les objets": "topics/un-serveur-et-des-objets/communication-entre-le-serveur-et-les-objets.md"
+        - "Quel serveur pour mon système domotique DIY?": "topics/un-serveur-et-des-objets/quel-serveur-pour-mon-systeme-domotique-diy.md"
+    - "Le serveur Web Caddy":
+        - "Installation PiOS et configuration de base de Caddy": "topics/le-serveur-web-caddy/installation-pios-et-configuration-de-base-de-caddy.md"
+        - "Accéder à Caddy à partir d'un autre ordinateur sur le même réseau": "topics/le-serveur-web-caddy/acceder-a-caddy-a-partir-dun-autre-ordinateur-sur-le-meme-reseau.md"
+        - "Afficher un fichier HTML avec Caddy": "topics/le-serveur-web-caddy/afficher-un-fichier-html-avec-caddy.md"
+        - "Afficher un fichier Markdown avec Caddy": "topics/le-serveur-web-caddy/afficher-un-fichier-markdown-avec-caddy.md"
+    - "Exercice 1":
+        - "Serveur Web Caddy": "topics/exercice-1/serveur-web-caddy.md"
+    - "Travailler avec Arduino Nano":
+        - "Le Arduino Nano": "topics/travailler-avec-arduino-nano/le-arduino-nano.md"
+        - "Les broches du Arduino Nano Classic": "topics/travailler-avec-arduino-nano/les-broches-du-arduino-nano-classic.md"
+        - "Les broches du Arduino Nano IoT": "topics/travailler-avec-arduino-nano/les-broches-du-arduino-nano-iot.md"
+    - "Éditer un programme sur le Arduino Nano":
+        - "Le langage de programmation Arduino (C++)": "topics/editer-un-programme-sur-le-arduino-nano/le-langage-de-programmation-arduino-c.md"
+        - "Quel éditeur pour Arduino Nano?": "topics/editer-un-programme-sur-le-arduino-nano/quel-editeur-pour-arduino-nano.md"
+        - "Câble USB pour Arduino": "topics/editer-un-programme-sur-le-arduino-nano/cable-usb-pour-arduino.md"
+        - "Mon premier programme pour Arduino Nano 33 IoT": "topics/editer-un-programme-sur-le-arduino-nano/mon-premier-programme-pour-arduino-nano-33-iot.md"
+        - "Documenter ses programmes Arduino": "topics/editer-un-programme-sur-le-arduino-nano/documenter-ses-programmes-arduino.md"
+        - "Déboguer un programme sur le Arduino Nano": "topics/editer-un-programme-sur-le-arduino-nano/deboguer-un-programme-sur-le-arduino-nano.md"
+    - "Des capteurs et avec des récepteurs":
+        - "Envoyer et recevoir des signaux analogiques et digitaux": "topics/des-capteurs-et-avec-des-recepteurs/envoyer-et-recevoir-des-signaux-analogiques-et-digitaux.md"
+        - "Brancher une DEL au Raspberry Pi": "topics/des-capteurs-et-avec-des-recepteurs/brancher-une-del-au-raspberry-pi.md"
+        - "Le potentiomètre": "topics/des-capteurs-et-avec-des-recepteurs/le-potentiometre.md"
+        - "Le capteur ultrasonique": "topics/des-capteurs-et-avec-des-recepteurs/le-capteur-ultrasonique.md"
+        - "Les avertisseurs sonores": "topics/des-capteurs-et-avec-des-recepteurs/les-avertisseurs-sonores.md"
+        - "Les boutons poussoirs": "topics/des-capteurs-et-avec-des-recepteurs/les-boutons-poussoirs.md"
+    - "Les servomoteurs":
+        - "Qu'est-ce qu'un servomoteur?": "topics/les-servomoteurs/quest-ce-quun-servomoteur.md"
+        - "Contrôler un servomoteur avec Arduino": "topics/les-servomoteurs/controler-un-servomoteur-avec-arduino.md"
+    - "Exercice 2":
+        - "Création d'un objet non connecté": "topics/exercice-2/creation-dun-objet-non-connecte.md"
+    - "Autres configurations Caddy":
+        - "Installer PHP sur un serveur Caddy": "topics/autres-configurations-caddy/installer-php-sur-un-serveur-caddy.md"
+        - "Installer MySQL sur un serveur Caddy": "topics/autres-configurations-caddy/installer-mysql-sur-un-serveur-caddy.md"
+        - "Gérer les codes d'erreur HTTP avec Caddy": "topics/autres-configurations-caddy/gerer-les-codes-derreur-http-avec-caddy.md"
+        - "Restreindre l'accès à certaines adresses IP": "topics/autres-configurations-caddy/restreindre-lacces-a-certaines-adresses-ip.md"
+    - "Manipulations JSON":
+        - "La bibliothèque ArduinoJson.h": "topics/manipulations-json/la-bibliotheque-arduinojson-h.md"
+    - "Les requêtes HTTP":
+        - "Effectuer une requête HTTP avec Arduino": "topics/les-requetes-http/effectuer-une-requete-http-avec-arduino.md"
+        - "Tester une requête POST": "topics/les-requetes-http/tester-une-requete-post.md"
+        - "$_POST vs file_get_contents('php://input')": "topics/les-requetes-http/post-vs-file-get-contentsphp-input.md"
+        - "Fichier PHP qui réagit à une requête HTTP": "topics/les-requetes-http/fichier-php-qui-reagit-a-une-requete-http.md"
+    - "Travailler avec un fichier journal PHP":
+        - "Écrire dans un fichier journal en PHP": "topics/travailler-avec-un-fichier-journal-php/ecrire-dans-un-fichier-journal-en-php.md"
+    - "Enregistrer les informations d'un capteur":
+        - "Enregistrer quoi, quand, comment?": "topics/enregistrer-les-informations-d-un-capteur/enregistrer-quoi-quand-comment.md"
+    - "Rendre l'objet connecté plus réactif":
+        - "delay() : la fonction à éviter dans loop()": "topics/rendre-l-objet-connecte-plus-reactif/delay-la-fonction-a-eviter-dans-loop.md"
+        - "Simuler le multitâche sur Arduino": "topics/rendre-l-objet-connecte-plus-reactif/simuler-le-multitache-sur-arduino.md"
+        - "Bibliothèques pour exécution asynchrone (non-bloquante)": "topics/rendre-l-objet-connecte-plus-reactif/bibliotheques-pour-execution-asynchrone-non-bloquante.md"
+    - "Exercice 3":
+        - "Mon premier objet connecté": "topics/exercice-3/mon-premier-objet-connecte.md"
+    - "Exercice 4":
+        - "Enregistrement des données d'un capteur ultrasonique": "topics/exercice-4/enregistrement-des-donnees-dun-capteur-ultrasonique.md"
+    - "Examen 1":
+        - "Grille de correction": "topics/examen-1/grille-de-correction.md"
+    - "Contrôler un récepteur":
+        - "Envoyer un signal du serveur vers le Arduino Nano": "topics/controler-un-recepteur/envoyer-un-signal-du-serveur-vers-le-arduino-nano.md"
+        - "Usager utilisé par le serveur HTTP pour accéder aux ressources": "topics/controler-un-recepteur/usager-utilise-par-le-serveur-http-pour-acceder-aux-ressources.md"
+        - "Appeler un script Python avec PHP": "topics/controler-un-recepteur/appeler-un-script-python-avec-php.md"
+    - "La communication série":
+        - "La communication série sous Arduino": "topics/la-communication-serie/la-communication-serie-sous-arduino.md"
+        - "Utiliser la communication série sous Raspberry Pi": "topics/la-communication-serie/utiliser-la-communication-serie-sous-raspberry-pi.md"
+        - "Communication série avec Python": "topics/la-communication-serie/communication-serie-avec-python.md"
+        - "Les chaînes d'octets": "topics/la-communication-serie/les-chaines-doctets.md"
+        - "Envoyer une commande sur le port série avec PHP": "topics/la-communication-serie/envoyer-une-commande-sur-le-port-serie-avec-php.md"
+        - "Lire les données reçues via le port série sous Arduino": "topics/la-communication-serie/lire-les-donnees-recues-via-le-port-serie-sous-arduino.md"
+    - "Exercice 5":
+        - "Contrôler un récepteur": "topics/exercice-5/controler-un-recepteur.md"
+    - "Boîtier pour le prototype et alimentation":
+        - "Pour protéger le prototype": "topics/boitier-pour-le-prototype-et-alimentation/pour-proteger-le-prototype.md"
+        - "Mettre le Arduino Nano sous tension sans ordinateur": "topics/boitier-pour-le-prototype-et-alimentation/mettre-le-arduino-nano-sous-tension-sans-ordinateur.md"
+        - "Fab Lab": "topics/boitier-pour-le-prototype-et-alimentation/fab-lab.md"
+    - "Enjeux de sécurité":
+        - "Les risques reliés aux objets connectés": "topics/enjeux-de-securite/les-risques-relies-aux-objets-connectes.md"
+        - "Choisir la bonne carte électronique pour développer son objet connecté": "topics/enjeux-de-securite/choisir-la-bonne-carte-electronique-pour-developper-son-objet-connecte.md"
+        - "Sécurité physique": "topics/enjeux-de-securite/securite-physique.md"
+        - "Chiffrer les communications sans fil": "topics/enjeux-de-securite/chiffrer-les-communications-sans-fil.md"
+        - "Processus de pairage": "topics/enjeux-de-securite/processus-de-pairage.md"
+    - "Exercice 6":
+        - "Sécurité de l'objet connecté": "topics/exercice-6/securite-de-lobjet-connecte.md"
+    - "Et si le serveur ne répond pas":
+        - "Accumulation des données sur l'objet connecté": "topics/et-si-le-serveur-ne-repond-pas/accumulation-des-donnees-sur-lobjet-connecte.md"
+        - "Arduino et module lecteur de carte Micro SD": "topics/et-si-le-serveur-ne-repond-pas/arduino-et-module-lecteur-de-carte-micro-sd.md"
+        - "Base de données SQLite sur la carte micro SD": "topics/et-si-le-serveur-ne-repond-pas/base-de-donnees-sqlite-sur-la-carte-micro-sd.md"
+        - "Synchronisation des données entre l'objet connecté et le serveur": "topics/et-si-le-serveur-ne-repond-pas/synchronisation-des-donnees-entre-lobjet-connecte-et-le-serveur.md"
+    - "Exercice 7":
+        - "Stocker des informations dans un fichier plat sur l'objet connecté": "topics/exercice-7/stocker-des-informations-dans-un-fichier-plat-sur-lobjet-connecte.md"
+    - "Examen 2":
+        - "Grille de correction": "topics/examen-2/grille-de-correction-2.md"
+    - "Projet de session":
+        - "Objet connecté avec API et application mobile ou web": "topics/projet-de-session/objet-connecte-avec-api-et-application-mobile-ou-web.md"
+        - "Objet connecté sonore pour le Festival de Musique Actuelle de Victoriaville - H2025": "topics/projet-de-session/objet-connecte-sonore-pour-le-festival-de-musique-actuelle-de-victoriaville-h2025.md"
+        - "Objet connecté mobile et sonore pour le Festival de Musique Actuelle de Victoriaville H2026": "topics/projet-de-session/objet-connecte-mobile-et-sonore-pour-le-festival-de-musique-actuelle-de-victoriaville-h2026.md"
+        - "Contrôle de moteurs DC avec le pilote L298N": "topics/projet-de-session/controle-de-moteurs-dc-avec-le-pilote-l298n.md"
+        - "Roues Mecanum (omnidirectionnelles)": "topics/projet-de-session/roues-mecanum-omnidirectionnelles.md"
+        - "Télécommande Bluetooth via BLE NUS": "topics/projet-de-session/telecommande-bluetooth-via-ble-nus.md"
+        - "Lecture Audio avec convertisseur audio Freenove et lecteur Carte MicroSD": "topics/projet-de-session/lecture-audio-avec-convertisseur-audio-freenove-et-lecteur-carte-microsd.md"
+        - "Pilotage du Robot : Raspberry Pi comme Contrôleur Central": "topics/projet-de-session/pilotage-du-robot-raspberry-pi-comme-controleur-central.md"
+        - "Lecture de luminosité à l'aide d'une photorésistance": "topics/projet-de-session/lecture-de-luminosite-a-laide-dune-photoresistance.md"
+        - "Grille d'évaluation": "topics/projet-de-session/grille-devaluation.md"
+    - "Application mobile pour contrôler l'objet connecté":
+        - "Consommer un API avec SwiftUI": "topics/application-mobile-pour-controler-l-objet-connecte/consommer-un-api-avec-swiftui.md"
+    - "Éditeurs Python":
+        - "Quel éditeur utiliser pour développer le serveur HTTP en Python?": "topics/editeurs-python/quel-editeur-utiliser-pour-developper-le-serveur-http-en-python.md"
+        - "Quel éditeur pour éditer les scripts Python sur le Raspberry Pi": "topics/editeurs-python/quel-editeur-pour-editer-les-scripts-python-sur-le-raspberry-pi.md"
+    - "Serveur Python sur votre ordinateur":
+        - "http.server": "topics/serveur-python-sur-votre-ordinateur/http-server.md"
+        - "Un serveur plus robuste": "topics/serveur-python-sur-votre-ordinateur/un-serveur-plus-robuste.md"
+        - "Ajuster le format par défaut pour les codes d'erreur": "topics/serveur-python-sur-votre-ordinateur/ajuster-le-format-par-defaut-pour-les-codes-derreur.md"
+        - "Ajouter des actions accessibles via l'URL": "topics/serveur-python-sur-votre-ordinateur/ajouter-des-actions-accessibles-via-lurl.md"
+        - "Images et feuilles de style": "topics/serveur-python-sur-votre-ordinateur/images-et-feuilles-de-style.md"
+        - "Accéder au serveur à partir d'un autre ordinateur sur le même réseau": "topics/serveur-python-sur-votre-ordinateur/acceder-au-serveur-a-partir-dun-autre-ordinateur-sur-le-meme-reseau.md"
+        - "Contrôler l'accès au serveur": "topics/serveur-python-sur-votre-ordinateur/controler-lacces-au-serveur.md"
+        - "Placer le code HTML dans un fichier": "topics/serveur-python-sur-votre-ordinateur/placer-le-code-html-dans-un-fichier.md"
+    - "Dépannage sur http.server":
+        - "Erreur « [Errno 48] Address already in use »": "topics/depannage-sur-http-server/erreur-errno-48-address-already-in-use.md"
+        - "Erreur « TypeError: a bytes-like object is required, not 'str' »": "topics/depannage-sur-http-server/erreur-typeerror-a-bytes-like-object-is-required-not-str.md"
+    - "Les requêtes POST en Python":
+        - "GET vs POST": "topics/les-requetes-post-en-python/get-vs-post.md"
+        - "do_POST()": "topics/les-requetes-post-en-python/do-post.md"
+    - "Requêtes SQLite avec Python":
+        - "Comment accéder à SQLite avec Python": "topics/requetes-sqlite-avec-python/comment-acceder-a-sqlite-avec-python.md"
+    - "Dépannage sur Arduino":
+        - "Erreur « avrdude: stk500_recv(): programmer is not responding »": "topics/depannage-sur-arduino/erreur-avrdude-stk500-recv-programmer-is-not-responding.md"
+    - "Objets connectés avec Arduino Nano Classic":
+        - "Arduino et Raspberry Pi": "topics/objets-connectes-avec-arduino-nano-classic/arduino-et-raspberry-pi.md"
+        - "Ajouter du Wi-Fi à Arduino Nano": "topics/objets-connectes-avec-arduino-nano-classic/ajouter-du-wi-fi-a-arduino-nano.md"
+    - "Dépannage sur les communications Arduino - Raspberry Pi - serveur HTTP":
+        - "Erreur « could not open port /dev/ttyUSB0 »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-could-not-open-port-dev-ttyusb0.md"
+        - "Erreur « No connection adapters were found »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-no-connection-adapters-were-found.md"
+        - "Erreur « 'utf-8' codec can't decode byte »": "topics/depannage-sur-les-communications-arduino-raspberry-pi-serveur-http/erreur-utf-8-codec-cant-decode-byte.md"
+    - "Carte ESP8266":
+        - "Qu'est-ce que l'ESP8266?": "topics/carte-esp8266/quest-ce-que-lesp8266.md"
+        - "Les broches de la carte ESP8266-01": "topics/carte-esp8266/les-broches-de-la-carte-esp8266-01.md"
+        - "Quelques faits à connaître lorsqu'on utilise une carte ESP8266 avec un Arduino": "topics/carte-esp8266/quelques-faits-a-connaitre-lorsquon-utilise-une-carte-esp8266-avec-un-arduino.md"
+        - "Téléverser un programme sur l'ESP8266 à l'aide de Arduino": "topics/carte-esp8266/televerser-un-programme-sur-lesp8266-a-laide-de-arduino.md"
+        - "Fournir le Wi-Fi au Arduino à l'aide de l'ESP8266": "topics/carte-esp8266/fournir-le-wi-fi-au-arduino-a-laide-de-lesp8266.md"
+    - "Serveur local disponible à partir du Web":
+        - "Serveur WSGI": "topics/serveur-local-disponible-a-partir-du-web/serveur-wsgi.md"
+        - "Création d'un application web avec Flask": "topics/serveur-local-disponible-a-partir-du-web/creation-dun-application-web-avec-flask.md"
+        - "Hébergement d'un projet Flask sur un serveur WSGI": "topics/serveur-local-disponible-a-partir-du-web/hebergement-dun-projet-flask-sur-un-serveur-wsgi.md"
+    - "Interagir avec la météo":
+        - "Liste d'API gratuite de service météo": "topics/interagir-avec-la-meteo/liste-dapi-gratuite-de-service-meteo.md"
+        - "Capteur GPS NEO-6M": "topics/interagir-avec-la-meteo/capteur-gps-neo-6m.md"
+    - "La programmation en temps réel":
+        - "Brouillon de la leçon": "topics/la-programmation-en-temps-reel/brouillon-de-la-lecon.md"
+    - "Communiquer avec MQTT":
+        - "Qu'est-ce que MQTT?": "topics/communiquer-avec-mqtt/quest-ce-que-mqtt.md"
+        - "Installation d'un agent MQTT Mosquitto": "topics/communiquer-avec-mqtt/installation-dun-agent-mqtt-mosquitto.md"
+    - "Dépannage sur MQTT":
+        - "Invite dquote> avec mosquitto_pub": "topics/depannage-sur-mqtt/invite-dquote-avec-mosquitto-pub.md"
+    - "Objets connectés avec Lego Mindstorm":
+        - "Programmer la brique Lego Mindstorm EV3": "topics/objets-connectes-avec-lego-mindstorm/programmer-la-brique-lego-mindstorm-ev3.md"
+        - "Utilisation de la distribution linux EV3DEV": "topics/objets-connectes-avec-lego-mindstorm/utilisation-de-la-distribution-linux-ev3dev.md"
+    - "Serveur infonuagique":
+        - "Cayenne": "topics/serveur-infonuagique/cayenne.md"
+    - "Les scénarios":
+        - "IFTTT": "topics/les-scenarios/ifttt.md"
   - "Leçons sans section publiée":
       - "autres-lecons/index.md"
       - "Horaire et coordonnées de Christiane": "autres-lecons/horaire-et-coordonnees-de-christiane.md"
