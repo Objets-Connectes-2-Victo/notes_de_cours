@@ -7614,23 +7614,19 @@
 <p>Il est important de protéger le système contre d'éventuelles attaques lorsque la commande à exécuter contient des variables.</p>
 <p>Il s'agit de « nettoyer » les variables afin qu'un usager ne puisse pas trafiquer la commande. En anglais, on dira <em>sanitize inputs</em>.</p>
 <p>Dans le cas où la commande peut accepter plusieurs paramètres, il faut la protéger à l'aide de la fonction PHP <a href="https://www.php.net/manual/fr/function.escapeshellcmd.php">escapeshellcmd()</a>.</p>
-<p><strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">PHP$commande = escapeshellcmd("ls $dossiers");</span>
+<div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">$commande = escapeshellcmd("ls $dossiers");</span>
 </span></code></pre></div>
 <p>Dans le cas où il ne doit pas y avoir plus d'un paramètre, il faut le protéger à l'aide de la fonction PHP <a href="https://www.php.net/manual/fr/function.escapeshellarg.php">escapeshellarg()</a>.</p>
-<p><strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">PHP$commande = 'ls ' . escapeshellarg($dossier);</span>
+<div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">$commande = 'ls ' . escapeshellarg($dossier);</span>
 </span></code></pre></div>
 <p>Dans tous les cas, il est impératif de n'accepter que le ou les paramètres valides.</p>
-<p><strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">PHP$dossiersPermis = ['jokes', 'logos', 'tempo'];if (in_array($dossier, $dossiersPermis)) {  $commande = escapeshellcmd("ls $dossier");</span>
+<div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">$dossiersPermis = ['jokes', 'logos', 'tempo'];if (in_array($dossier, $dossiersPermis)) {  $commande = escapeshellcmd("ls $dossier");</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="x">}</span>
 </span></code></pre></div>
 <p>Une fois sécurisée, la commande pourra être exécutée à l'aide de la fonction PHP <a href="https://www.php.net/manual/fr/function.shell-exec.php">shell_exec()</a>.</p>
 <h2 id="executer-en-precisant-python3-devant-le-nom-du-fichier-python">Exécuter en précisant python3 devant le nom du fichier Python<a class="headerlink" href="#executer-en-precisant-python3-devant-le-nom-du-fichier-python" title="Permanent link">&para;</a></h2>
 <p>Un script Python peut être exécuté en ajoutant la commande <code>python3</code> devant son nom.</p>
-<p><strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="x">PHP$commande = escapeshellcmd("python3 /chemin/mon_script.py $parametres");</span>
+<div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="x">$commande = escapeshellcmd("python3 /chemin/mon_script.py $parametres");</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="x">$output = shell_exec($commande);</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="x">echo $output;</span>
 </span></code></pre></div>
@@ -7654,11 +7650,10 @@
 <p><div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Terminalchmod g+x mon_script.py
 </span></code></pre></div>
 - Le PHP peut désormais faire appel à ce script sans avoir à préciser <code>python3</code> devant son nom.
-  <strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="x">PHP$commande = escapeshellcmd("/chemin/mon_script.py $parametres");</span>
+  <div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="x">$commande = escapeshellcmd("/chemin/mon_script.py $parametres");</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="x">$output = shell_exec($commande);</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="x">echo $output;</span>
-</span></code></pre></div>
+</span></code></pre></div></p>
 
 
 

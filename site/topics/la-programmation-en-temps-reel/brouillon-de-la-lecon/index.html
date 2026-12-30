@@ -7499,7 +7499,7 @@
 <p>Si vous désirez <a href="../../autres-configurations-caddy/installer-php-sur-un-serveur-caddy/">servir des pages Web PHP avec Caddy</a>, il est fort probable que vous aurez également besoin d'une base de données.</p>
 <p>MySQL est un excellent serveur de bases de données pour travailler avec PHP.</p>
 <p><strong>Fichier test-bd.php</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">Fichier test-bd.php</span><span class="cp">&lt;?php</span>
+<div class="language-php highlight"><span class="filename">Fichier test-bd.php</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">&lt;?php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">// branchement à la BD (PHP 8.x)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">try</span> <span class="p">{</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">@</span><span class="nv">$mysqli</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">mysqli</span><span class="p">(</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="s2">"monusager"</span><span class="p">,</span> <span class="s2">"motdepasseenclair"</span><span class="p">,</span> <span class="s2">"mabd"</span><span class="p">);</span>

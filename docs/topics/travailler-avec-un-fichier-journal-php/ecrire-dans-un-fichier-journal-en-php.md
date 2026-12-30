@@ -10,10 +10,8 @@ Je vous propose une fonction, que j'ai nommée `log_debug()`, qui se charge d'in
 
 Tel que spécifié dans les commentaires d'en-tête de la fonction, cette fonction utilisera le fichier journal de PHP sauf si vous déclarez une constante DEBUG_LOG_FILE.
 
-**PHP**
-
-```php
-PHP/**
+```php title="PHP"
+/**
 * Enregistre la date suivie d'une information de débogage dans le fichier journal (log) lorsque DEVEL est à true.
 * @author Christiane Lagacé <christiane.lagace@hotmail.com>
 *

@@ -18,26 +18,20 @@ Il s'agit de « nettoyer » les variables afin qu'un usager ne puisse pas trafiq
 
 Dans le cas où la commande peut accepter plusieurs paramètres, il faut la protéger à l'aide de la fonction PHP [escapeshellcmd()](https://www.php.net/manual/fr/function.escapeshellcmd.php).
 
-**PHP**
-
-```php
-PHP$commande = escapeshellcmd("ls $dossiers");
+```php title="PHP"
+$commande = escapeshellcmd("ls $dossiers");
 ```
 
 Dans le cas où il ne doit pas y avoir plus d'un paramètre, il faut le protéger à l'aide de la fonction PHP [escapeshellarg()](https://www.php.net/manual/fr/function.escapeshellarg.php).
 
-**PHP**
-
-```php
-PHP$commande = 'ls ' . escapeshellarg($dossier);
+```php title="PHP"
+$commande = 'ls ' . escapeshellarg($dossier);
 ```
 
 Dans tous les cas, il est impératif de n'accepter que le ou les paramètres valides.
 
-**PHP**
-
-```php
-PHP$dossiersPermis = ['jokes', 'logos', 'tempo'];if (in_array($dossier, $dossiersPermis)) {  $commande = escapeshellcmd("ls $dossier");
+```php title="PHP"
+$dossiersPermis = ['jokes', 'logos', 'tempo'];if (in_array($dossier, $dossiersPermis)) {  $commande = escapeshellcmd("ls $dossier");
 }
 ```
 
@@ -47,10 +41,8 @@ Une fois sécurisée, la commande pourra être exécutée à l'aide de la foncti
 
 Un script Python peut être exécuté en ajoutant la commande `python3` devant son nom.
 
-**PHP**
-
-```php
-PHP$commande = escapeshellcmd("python3 /chemin/mon_script.py $parametres");
+```php title="PHP"
+$commande = escapeshellcmd("python3 /chemin/mon_script.py $parametres");
 $output = shell_exec($commande);
 echo $output;
 ```
@@ -83,10 +75,8 @@ Cette technique devrait être privilégiée.
   Terminalchmod g+x mon_script.py
   ```
 - Le PHP peut désormais faire appel à ce script sans avoir à préciser `python3` devant son nom.
-  **PHP**
-  
-  ```php
-  PHP$commande = escapeshellcmd("/chemin/mon_script.py $parametres");
+  ```php title="PHP"
+  $commande = escapeshellcmd("/chemin/mon_script.py $parametres");
   $output = shell_exec($commande);
   echo $output;
   ```

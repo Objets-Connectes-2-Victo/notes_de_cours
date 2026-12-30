@@ -49,10 +49,8 @@ Lorsqu'une fonction complète est empruntée, la source peut être citée dans l
 - Lorsque le code est utilisé tel quel, il faut ajouter la mention « Source » suivie de l'URL. Vous devez conserver le nom de l'auteur original.
 - Si vous avez adapté le code, la mention sera « Inspiré de » suivie de l'URL. Vous pouvez à ce moment indiquer votre nom comme nom d'auteur.
 
-**PHP**
-
-```php
-PHP/**
+```php title="PHP"
+/**
 * Vérifie si l'usager est authentifié.
 *
 * Utilisation : if !authentifier('$usager, $passecrypte) { (affiche le formulaire...) }
@@ -83,10 +81,8 @@ Cette technique offre l'avantage d'identifier clairement quelle partie du code a
 
 Ici encore, la citation parlera de « Source » lorsque le code est utilisé tel quel et de « Inspiré de » lorsque le code a été modifié.
 
-**PHP**
-
-```php
-PHP// gestion des erreurs
+```php title="PHP"
+// gestion des erreurs
 // Code emprunté. Source : https://apical.xyz/fiches/reutiliser_des_parties_de_code/fichier_configuration_inc
 if (DEVEL === true) {
 // gère et affiche tous les niveaux d'erreurs en mode développement
@@ -119,10 +115,8 @@ Les conditions citées plus haut s'appliquent toujours : vous devez citer la sou
 
 Par exemple :
 
-**PHP**
-
-```php
-PHP// version PHP (ligne inspirée de https://www.php.net/manual/fr/function.phpversion.php)
+```php title="PHP"
+// version PHP (ligne inspirée de https://www.php.net/manual/fr/function.phpversion.php)
 $versionMajeurePHP = intval(explode('.',PHP_VERSION)[0]);
 ```
 

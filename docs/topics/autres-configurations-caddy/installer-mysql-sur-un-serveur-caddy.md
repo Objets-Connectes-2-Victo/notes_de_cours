@@ -86,8 +86,8 @@ Entrez-y ce code.
 
 **Fichier test-bd.php**
 
-```php
-Fichier test-bd.php<?php
+```php title="Fichier test-bd.php"
+<?php
 // branchement à la BD (PHP 8.x)
 try {
 @$mysqli = new mysqli("127.0.0.1", "monusager", "motdepasseenclair", "mabd");

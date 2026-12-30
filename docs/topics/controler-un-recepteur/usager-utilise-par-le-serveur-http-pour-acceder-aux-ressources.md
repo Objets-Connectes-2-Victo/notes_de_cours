@@ -10,10 +10,8 @@ Parfois, il faut ajuster les autorisations de cet usager pour que l'opération p
 
 Pour connaître l'identité de cet usager, créez un petit fichier PHP sur votre serveur puis inscrivez-y le code suivant :
 
-**PHP**
-
-```php
-PHP<?php
+```php title="PHP"
+<?php
     echo exec("whoami");
 ?>
 ```

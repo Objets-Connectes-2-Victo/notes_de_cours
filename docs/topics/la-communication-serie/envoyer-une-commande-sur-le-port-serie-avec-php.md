@@ -36,10 +36,8 @@ Terminalgroups www-data
 
 Pour se brancher au port série, le programme PHP devra utiliser la commande [fopen()](https://www.php.net/manual/fr/function.fopen.php).
 
-**PHP**
-
-```php
-PHP$portSerie = '/dev/ttyACM0';
+```php title="PHP"
+$portSerie = '/dev/ttyACM0';
 $fp = fopen($portSerie, 'w');if (!$fp) {
 echo "Un problème empêche la communication série."; // Plus de détails dans le fichier journal php/fpm
 } else {

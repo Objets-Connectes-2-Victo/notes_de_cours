@@ -173,8 +173,8 @@ Si la version n'est pas celle que vous souhaitez, vous devrez effectuer quelques
 - Créez un fichier nommé `phpinfo.php` à la racine du site identifiée par la directive `root` . Dans ce fichier, entrez ce code :
   **Fichier phpinfo.php**
   
-  ```php
-  Fichier phpinfo.php<?php phpinfo(); ?>
+  ```php title="Fichier phpinfo.php"
+  <?php phpinfo(); ?>
   ```
 - Pour tester le tout, entrez cet URL dans un navigateur qui a accès à Caddy : http://pi<num> `/phpinfo.php` (utilisez l'adresse IP du Raspberry Pi) ou, si vous avez un nom de domaine local qui pointe vers cette adresse IP : `http://mondomaine.loc/phpinfo.php` .Si le module PHP fonctionne, vous devriez voir apparaître à l'écran la liste des configurations PHP actives.
 

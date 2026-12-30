@@ -7499,8 +7499,7 @@
 <p>Lorsqu'un serveur HTTP tente d'accéder à une ressource sur le serveur, par exemple un fichier ou un port, il travaille sous le nom d'un usager qui existe sur le système d'exploitation.</p>
 <p>Parfois, il faut ajuster les autorisations de cet usager pour que l'opération puisse avoir lieu.</p>
 <p>Pour connaître l'identité de cet usager, créez un petit fichier PHP sur votre serveur puis inscrivez-y le code suivant :</p>
-<p><strong>PHP</strong></p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">PHP</span><span class="cp">&lt;?php</span>
+<div class="language-php highlight"><span class="filename">PHP</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">&lt;?php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">echo</span> <span class="nb">exec</span><span class="p">(</span><span class="s2">"whoami"</span><span class="p">);</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">?&gt;</span>
 </span></code></pre></div>

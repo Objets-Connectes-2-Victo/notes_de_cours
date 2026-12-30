@@ -8,10 +8,8 @@ La variable $_POST est généralement utilisée pour retrouver les informations 
 
 Ce sera généralement le cas lorqu'on reçoit des données en provenance d'un formulaire Web.
 
-**PHP**
-
-```php
-PHPif (isset($_POST['code']) {
+```php title="PHP"
+if (isset($_POST['code']) {
     $code = $_POST['code'];
     ...
 }
@@ -25,10 +23,8 @@ Ce sera le cas notamment lorsqu'on reçoit des données en provenance d'une requ
 
 Lorsque la requête utilise un autre Content-type, par exemple application/json, il faut plutôt utiliser `file_get_contents('php://input')`.
 
-**PHP**
-
-```php
-PHP$jsonBrut = file_get_contents('php://input');
+```php title="PHP"
+$jsonBrut = file_get_contents('php://input');
 $json = json_decode($jsonBrut);
 $code = $json->code;
 ...
